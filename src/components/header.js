@@ -79,12 +79,31 @@ export function renderHeader() {
             <span data-i18n="nav.formations">Formations</span>
             <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
-          <div class="simple-menu">
-            <a href="/formation-bureautique.html" data-i18n="navFormations.bureautique">Bureautique</a>
-            <a href="/formation-graphique-design.html" data-i18n="navFormations.graphiqueDesign">Graphique & Design</a>
-            <a href="/formation-seo-international.html" data-i18n="navFormations.seoInternational">SEO International</a>
-            <a href="/formation-programmation-python.html" data-i18n="navFormations.programmationPython">Programmation Python</a>
-            <a href="/formation-cybersecurite.html" data-i18n="navFormations.cybersecurite">Cybersécurité</a>
+          <div class="mega training-mega">
+            <div class="mega-inner training-mega__inner">
+              <details class="training-group" open>
+                <summary class="mega-tag" data-i18n="trainingMenu.group1">01 / BUREAUTIQUE & CRÉATION</summary>
+                <a class="training-link" href="/formation-bureautique.html" data-i18n="navFormations.bureautique">Bureautique</a>
+                <a class="training-link" href="/formation-graphique-design.html" data-i18n="navFormations.graphiqueDesign">Graphique & Design</a>
+              </details>
+              <details class="training-group" open>
+                <summary class="mega-tag" data-i18n="trainingMenu.group2">02 / WEB & PROGRAMMATION</summary>
+                <a class="training-link" href="/formation-seo-international.html" data-i18n="navFormations.seoInternational">SEO International</a>
+                <a class="training-link" href="/formation-programmation-python.html" data-i18n="navFormations.programmationPython">Programmation Python</a>
+              </details>
+              <details class="training-group" open>
+                <summary class="mega-tag" data-i18n="trainingMenu.group3">03 / SÉCURITÉ NUMÉRIQUE</summary>
+                <a class="training-link" href="/formation-cybersecurite.html" data-i18n="navFormations.cybersecurite">Cybersécurité</a>
+              </details>
+              <a class="training-promo" href="/formations.html">
+                <img src="/images/banners/formation-graphique-design.jpg" alt="" loading="lazy">
+                <span class="training-promo__content">
+                  <span class="training-promo__eyebrow" data-i18n="trainingMenu.promoEyebrow">APPRENDRE · PROGRESSER · CRÉER</span>
+                  <strong data-i18n="trainingMenu.promoTitle">Développez vos compétences avec Softener Lab</strong>
+                  <span class="training-promo__cta" data-i18n="trainingMenu.promoCta">Découvrir nos formations <span aria-hidden="true">↗</span></span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
 

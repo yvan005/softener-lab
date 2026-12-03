@@ -64,6 +64,14 @@ export const translations = {
       programmationPython: 'Programmation Python',
       cybersecurite: 'Cybersécurité',
     },
+    trainingMenu: {
+      group1: '01 / BUREAUTIQUE & CRÉATION',
+      group2: '02 / WEB & PROGRAMMATION',
+      group3: '03 / SÉCURITÉ NUMÉRIQUE',
+      promoEyebrow: 'APPRENDRE · PROGRESSER · CRÉER',
+      promoTitle: 'Développez vos compétences avec Softener Lab',
+      promoCta: 'Découvrir nos formations',
+    },
     navAbout: {
       apercu: "Aperçu de l'entreprise",
       leadership: 'Leadership',
@@ -216,6 +224,14 @@ export const translations = {
       programmationPython: 'Python programming',
       cybersecurite: 'Cybersecurity',
     },
+    trainingMenu: {
+      group1: '01 / OFFICE & CREATIVE TOOLS',
+      group2: '02 / WEB & PROGRAMMING',
+      group3: '03 / DIGITAL SECURITY',
+      promoEyebrow: 'LEARN · GROW · CREATE',
+      promoTitle: 'Build your skills with Softener Lab',
+      promoCta: 'Explore our training',
+    },
     navAbout: {
       apercu: 'Company overview',
       leadership: 'Leadership',
@@ -367,6 +383,14 @@ export const translations = {
       seoInternational: 'SEO Internacional',
       programmationPython: 'Programación en Python',
       cybersecurite: 'Ciberseguridad',
+    },
+    trainingMenu: {
+      group1: '01 / OFIMÁTICA Y CREATIVIDAD',
+      group2: '02 / WEB Y PROGRAMACIÓN',
+      group3: '03 / SEGURIDAD DIGITAL',
+      promoEyebrow: 'APRENDER · AVANZAR · CREAR',
+      promoTitle: 'Desarrolla tus habilidades con Softener Lab',
+      promoCta: 'Descubrir nuestras formaciones',
     },
     navAbout: {
       apercu: 'Perfil de la empresa',
