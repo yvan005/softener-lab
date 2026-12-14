@@ -4,60 +4,222 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formation Programmation Python — Softener Lab</title>
-<meta name="description" content="Formation Programmation Python : apprenez à programmer en Python, du premier script à vos premiers projets.">
+<meta name="description" content="Formation Programmation Python : maîtrisez les bases du langage, manipulez des données, automatisez des tâches et réalisez vos premiers projets.">
+
+<style>
+/* Visuels éditoriaux propres à la page Programmation Python */
+.python-visual{width:min(100%,470px);position:relative;color:#e7eee9;font-family:Arial,sans-serif}
+.py-editor{background:#111b18;border:1px solid #34443b;border-radius:12px;padding:24px;box-shadow:0 25px 60px #0006;transform:rotate(-2deg);overflow:hidden}
+.py-editor__top{display:flex;align-items:center;gap:6px;margin-bottom:22px}
+.py-editor__top i{width:8px;height:8px;border-radius:50%;background:#718078}
+.py-editor__filename{margin-left:auto;color:#91a397;font:10px monospace}
+.py-editor__body{display:grid;grid-template-columns:22px 1fr;gap:8px;font:12px/2 monospace}
+.py-editor__nums{color:#66796e;white-space:pre}
+.py-editor__code{color:#d9e6dc;white-space:pre-wrap}
+.py-editor__code .kw{color:#9bd2a6}.py-editor__code .fn{color:#e8c47b}.py-editor__code .str{color:#b7d8e8}
+.py-editor__foot{border-top:1px solid #34443b;margin-top:18px;padding-top:12px;color:#8ca395;font:10px monospace}
+.py-data{background:#f3f6f2;color:#26352c;border-radius:12px;padding:24px;box-shadow:0 25px 60px #0005;transform:rotate(2deg)}
+.py-data__head{display:flex;justify-content:space-between;gap:10px;margin-bottom:20px;font-size:10px;letter-spacing:.1em;color:#6d7b70}
+.py-data__title{font-size:21px;font-weight:700;margin-bottom:16px}
+.py-data__table{width:100%;border-collapse:collapse;font-size:11px}
+.py-data__table th{text-align:left;color:#758178;font-weight:600;padding:9px 7px;border-bottom:1px solid #d9e1d9}
+.py-data__table td{padding:10px 7px;border-bottom:1px solid #e2e8e1}
+.py-data__table td:last-child{color:#31764a;font-weight:700}
+.py-data__note{margin-top:16px;padding:10px 12px;border-radius:6px;background:#e1eee3;color:#426d4c;font-size:10px}
+.py-flow{background:#f2f5f1;color:#27352c;border-radius:12px;padding:25px;box-shadow:0 25px 60px #0005;transform:rotate(-2deg)}
+.py-flow__head{font-size:10px;letter-spacing:.12em;color:#758178;margin-bottom:22px}
+.py-flow__step{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #dce4dc;border-radius:8px;padding:12px;margin:10px 0}
+.py-flow__icon{width:32px;height:32px;display:grid;place-items:center;border-radius:7px;background:#e1eee3;color:#34754a;font-weight:700}
+.py-flow__step strong{display:block;font-size:11px}
+.py-flow__step small{display:block;color:#7a867d;font-size:9px;margin-top:4px}
+.py-flow__arrow{text-align:center;color:#7c9a82;font-size:17px;line-height:12px}
+.py-flow__status{display:flex;align-items:center;gap:8px;margin-top:17px;color:#36764a;font-size:10px}
+.py-flow__status i{width:7px;height:7px;border-radius:50%;background:#55a66b}
+.py-project{background:#111b18;border:1px solid #34443b;border-radius:12px;padding:25px;box-shadow:0 25px 60px #0006;transform:rotate(2deg)}
+.py-project__head{display:flex;justify-content:space-between;color:#9bb0a0;font-size:10px;letter-spacing:.1em;margin-bottom:22px}
+.py-project__title{font-size:22px;line-height:1.15;font-weight:700;max-width:280px;margin-bottom:20px;color:#e4eee6}
+.py-project__item{display:flex;align-items:center;gap:10px;border-top:1px solid #34443b;padding:12px 0;color:#c6d4ca;font-size:11px}
+.py-project__check{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#294d35;color:#a8ddb2;font-size:10px}
+.py-project__tag{margin-left:auto;color:#9bc8a5;font:9px monospace}
+@media(max-width:560px){
+ .python-visual{max-width:390px}
+ .py-editor,.py-data,.py-flow,.py-project{transform:none}
+ .py-editor__body{font-size:10px}
+}
+</style>
 </head>
-<body>
+<body class="training-detail-page">
 
 <header id="site-header"></header>
 
-<section class="page-header has-banner banner-tall" style="background-image:url('/images/banners/formation-programmation-python.jpg');">
+<section class="page-header has-banner banner-tall office-hero" style="background-image:url('/images/banners/formation-programmation-python.jpg');">
   <div class="wrap">
     <div class="banner-text">
-    <div class="eyebrow-line"><span class="dot"></span> FORMATIONS</div>
-    <h1>Formation Programmation Python</h1>
-    <p>Apprenez à programmer en Python, du premier script à vos premiers projets.</p>
+      <div class="eyebrow-line"><span class="dot"></span> FORMATIONS <span class="office-hero__index">/ 04</span></div>
+      <h1>Formation Programmation Python</h1>
+      <p>Apprenez à programmer en Python, du premier script à vos premiers projets.</p>
+      <div class="office-hero__actions">
+        <a class="btn-primary" href="#programme">Explorer le programme <span aria-hidden="true">↘</span></a>
+        <a class="office-text-link" href="/contact.html?service=Formation%20Programmation%20Python">Échanger sur la formation <span>↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="office-hero__foot"><span>CODE / DONNÉES / AUTOMATISATION</span><span>SOFTENER LAB — FORMATION</span></div>
+</section>
+
+<section class="office-intro" data-reveal>
+  <div class="wrap office-intro__grid">
+    <p class="office-kicker">01 — L'APPROCHE</p>
+    <h2>Apprendre à coder pour transformer des idées en solutions.</h2>
+    <div class="office-intro__copy">
+      <p>Cette formation progressive permet de comprendre les bases du langage Python et de les appliquer à des situations concrètes : automatisation de tâches, traitement de données et premières étapes du développement.</p>
+      <p>La démarche privilégie la pratique afin de construire des repères solides, lire et écrire du code, puis avancer vers de petits projets adaptés à ses objectifs.</p>
+      <a class="office-inline-link" href="#programme">Voir les axes de formation <span>↘</span></a>
     </div>
   </div>
 </section>
 
-<section class="services is-compact">
+<section class="office-program" id="programme">
   <div class="wrap">
-    <div class="service-row is-desc-only">
-      <div class="service-desc">Une formation progressive pour comprendre les bases du langage et les appliquer à des cas concrets : automatisation de tâches, traitement de données, ou premiers pas vers le développement.</div>
+    <div class="office-section-heading" data-reveal>
+      <div>
+        <p class="office-kicker">02 — LE PROGRAMME</p>
+        <h2>Quatre étapes pour entrer dans <em>la programmation.</em></h2>
+      </div>
+      <p>Des fondamentaux du langage jusqu'à la réalisation de premiers projets, avec une progression orientée vers la pratique.</p>
     </div>
-  </div>
-</section>
 
-<!--GALLERY title="Aperçu de la formation" lead="Un aperçu des supports et des exercices de cette formation."-->
+    <article class="office-module" data-reveal>
+      <div class="office-module__visual">
+        <div class="python-visual">
+          <div class="py-editor">
+            <div class="py-editor__top"><i></i><i></i><i></i><span class="py-editor__filename">premier_script.py</span></div>
+            <div class="py-editor__body">
+              <div class="py-editor__nums">01
+02
+03
+04
+05
+06</div>
+              <div class="py-editor__code"><span class="kw">def</span> <span class="fn">saluer</span>(nom):
+    message = <span class="str">"Bonjour "</span> + nom
+    <span class="kw">return</span> message
 
-<section class="services">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Ce qui est couvert</h2>
-      <p>Les grands points abordés pendant la formation.</p>
-    </div>
-    <div class="content-grid">
-      <div class="content-card">
+utilisateur = <span class="str">"Amina"</span>
+<span class="fn">print</span>(saluer(utilisateur))</div>
+            </div>
+            <div class="py-editor__foot">PYTHON / VARIABLES / FONCTIONS</div>
+          </div>
+        </div>
+        <span class="office-visual__caption">ÉCRIRE ET COMPRENDRE SES PREMIÈRES INSTRUCTIONS</span>
+      </div>
+      <div class="office-module__content">
+        <p class="office-kicker">AXE 01 — FONDAMENTAUX</p>
         <h3>Bases du langage</h3>
-        <p>Variables, boucles, fonctions, structures de données.</p>
+        <p>Découvrir la syntaxe de Python et apprendre à utiliser les variables, les boucles, les fonctions et les principales structures de données pour construire des programmes simples.</p>
+        <span class="office-module__number">01</span>
       </div>
-      <div class="content-card">
+    </article>
+
+    <article class="office-module office-module--reverse" data-reveal>
+      <div class="office-module__visual">
+        <div class="python-visual">
+          <div class="py-data">
+            <div class="py-data__head"><span>EXPLORATION DE DONNÉES</span><span>CSV / TABLEAU</span></div>
+            <div class="py-data__title">Résultats d'analyse</div>
+            <table class="py-data__table">
+              <thead><tr><th>Élément</th><th>Valeur</th><th>État</th></tr></thead>
+              <tbody>
+                <tr><td>Produit A</td><td>128</td><td>OK</td></tr>
+                <tr><td>Produit B</td><td>96</td><td>OK</td></tr>
+                <tr><td>Produit C</td><td>154</td><td>OK</td></tr>
+              </tbody>
+            </table>
+            <div class="py-data__note">Fichier lu et données prêtes à être exploitées.</div>
+          </div>
+        </div>
+        <span class="office-visual__caption">LIRE DES FICHIERS ET EXPLOITER DES DONNÉES</span>
+      </div>
+      <div class="office-module__content">
+        <p class="office-kicker">AXE 02 — DONNÉES</p>
         <h3>Manipulation de données</h3>
-        <p>Lecture de fichiers et bibliothèques courantes.</p>
+        <p>Apprendre à lire des fichiers, organiser des informations et découvrir des bibliothèques courantes pour faciliter le traitement et l'exploitation des données.</p>
+        <span class="office-module__number">02</span>
       </div>
-      <div class="content-card">
+    </article>
+
+    <article class="office-module" data-reveal>
+      <div class="office-module__visual">
+        <div class="python-visual">
+          <div class="py-flow">
+            <div class="py-flow__head">UN PROCESSUS AUTOMATISÉ</div>
+            <div class="py-flow__step"><span class="py-flow__icon">01</span><div><strong>Récupérer les fichiers</strong><small>Identifier les éléments à traiter</small></div></div>
+            <div class="py-flow__arrow">↓</div>
+            <div class="py-flow__step"><span class="py-flow__icon">02</span><div><strong>Traiter les informations</strong><small>Appliquer les instructions du script</small></div></div>
+            <div class="py-flow__arrow">↓</div>
+            <div class="py-flow__step"><span class="py-flow__icon">03</span><div><strong>Générer le résultat</strong><small>Produire une sortie exploitable</small></div></div>
+            <div class="py-flow__status"><i></i> PROCESSUS TERMINÉ</div>
+          </div>
+        </div>
+        <span class="office-visual__caption">SIMPLIFIER LES TÂCHES RÉPÉTITIVES</span>
+      </div>
+      <div class="office-module__content">
+        <p class="office-kicker">AXE 03 — PRODUCTIVITÉ</p>
         <h3>Automatisation</h3>
-        <p>Scripts pour automatiser des tâches répétitives.</p>
+        <p>Concevoir des scripts capables d'exécuter des tâches répétitives, de manipuler des fichiers et de simplifier certaines opérations du quotidien.</p>
+        <span class="office-module__number">03</span>
       </div>
-      <div class="content-card">
+    </article>
+
+    <article class="office-module office-module--reverse" data-reveal>
+      <div class="office-module__visual">
+        <div class="python-visual">
+          <div class="py-project">
+            <div class="py-project__head"><span>ATELIER PRATIQUE</span><span>PROJET / 04</span></div>
+            <div class="py-project__title">Construire un premier projet adapté à son objectif.</div>
+            <div class="py-project__item"><span class="py-project__check">✓</span> Définir le besoin <span class="py-project__tag">ÉTAPE 01</span></div>
+            <div class="py-project__item"><span class="py-project__check">✓</span> Organiser le code <span class="py-project__tag">ÉTAPE 02</span></div>
+            <div class="py-project__item"><span class="py-project__check">✓</span> Tester le résultat <span class="py-project__tag">ÉTAPE 03</span></div>
+          </div>
+        </div>
+        <span class="office-visual__caption">PASSER DES EXERCICES À UN PREMIER PROJET</span>
+      </div>
+      <div class="office-module__content">
+        <p class="office-kicker">AXE 04 — MISE EN PRATIQUE</p>
         <h3>Premiers projets</h3>
-        <p>Une introduction pratique adaptée à votre objectif (web, data, ou autre).</p>
+        <p>Mobiliser les notions étudiées pour réaliser un premier projet guidé, choisi selon l'objectif poursuivi : développement web, traitement de données ou autre besoin concret.</p>
+        <span class="office-module__number">04</span>
       </div>
+    </article>
+  </div>
+</section>
+
+<section class="office-skills" data-reveal>
+  <div class="wrap">
+    <div class="office-skills__heading">
+      <p class="office-kicker">03 — SYNTHÈSE</p>
+      <h2>Les compétences essentielles pour <em>débuter avec Python.</em></h2>
+    </div>
+    <div class="office-skills__list">
+      <div><span>01</span><h3>Écrire du code</h3><p>Comprendre la syntaxe et utiliser les principales structures du langage.</p></div>
+      <div><span>02</span><h3>Exploiter des données</h3><p>Lire des fichiers et manipuler des informations avec des bibliothèques courantes.</p></div>
+      <div><span>03</span><h3>Automatiser des tâches</h3><p>Créer des scripts pour simplifier des opérations répétitives.</p></div>
+      <div><span>04</span><h3>Réaliser un projet</h3><p>Assembler les acquis dans une première réalisation adaptée à son objectif.</p></div>
     </div>
   </div>
 </section>
 
-<!--PRICE service="Formation Programmation Python"-->
+<section class="office-cta" data-reveal>
+  <div class="wrap">
+    <div class="office-cta__box">
+      <p class="office-kicker">SOFTENER LAB — FORMATION</p>
+      <h2>Donnez vie à vos idées avec Python.</h2>
+      <p>Découvrez les axes de la formation Programmation Python et échangez avec notre équipe sur votre objectif d'apprentissage.</p>
+      <a class="btn-primary" href="/contact.html?service=Formation%20Programmation%20Python">Nous contacter <span aria-hidden="true">↗</span></a>
+      <span class="office-cta__mark" aria-hidden="true">Py</span>
+    </div>
+  </div>
+</section>
 
 <footer id="site-footer"></footer>
 <script type="module" src="/src/main.js"></script>

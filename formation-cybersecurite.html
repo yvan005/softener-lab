@@ -4,60 +4,107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formation Cybersécurité — Softener Lab</title>
-<meta name="description" content="Formation Cybersécurité : comprendre les bases de la sécurité informatique et adopter les bons réflexes au quotidien.">
+<meta name="description" content="Formation Cybersécurité : comprendre les menaces courantes, protéger ses accès et ses données, reconnaître le phishing et adopter les bons réflexes.">
+<style>
+/* Visuels éditoriaux propres à la page Formation Cybersécurité */
+.cyber-visual{width:min(100%,470px);position:relative;color:#e7eee9;font-family:Arial,sans-serif}
+.cyber-shield{background:radial-gradient(circle at 50% 38%,#294d3b 0,#17251e 48%,#101a15 100%);border:1px solid #385344;border-radius:14px;min-height:300px;padding:28px;display:grid;place-items:center;box-shadow:0 25px 60px #0006;transform:rotate(-2deg);position:relative;overflow:hidden}
+.cyber-shield:before,.cyber-shield:after{content:"";position:absolute;border:1px solid #648a70;border-radius:50%;width:230px;height:230px;opacity:.22}.cyber-shield:after{width:290px;height:290px}
+.cyber-shield__icon{width:112px;height:130px;display:grid;place-items:center;clip-path:polygon(50% 0,92% 16%,86% 66%,50% 100%,14% 66%,8% 16%);background:linear-gradient(145deg,#a9d8b0,#43875b);color:#153521;font-size:52px;font-weight:700;z-index:1;box-shadow:0 0 40px #75bd8a55}
+.cyber-shield__label{z-index:1;margin-top:20px;font:10px monospace;letter-spacing:.16em;color:#a9c6b0}
+.cyber-access{background:#f1f5f1;color:#25342a;border-radius:12px;padding:25px;box-shadow:0 25px 60px #0005;transform:rotate(2deg)}
+.cyber-access__top{display:flex;justify-content:space-between;color:#718077;font-size:10px;letter-spacing:.1em;margin-bottom:20px}
+.cyber-access__title{font-size:21px;font-weight:700;margin-bottom:18px}
+.cyber-access__field{border:1px solid #d8e1d9;background:#fff;border-radius:6px;padding:12px;margin:9px 0;color:#78847b;font-size:11px;display:flex;justify-content:space-between}
+.cyber-access__secure{display:flex;align-items:center;gap:9px;margin-top:17px;padding:11px;background:#e0eee3;color:#34734a;border-radius:6px;font-size:10px}
+.cyber-access__secure i{width:8px;height:8px;background:#54a46b;border-radius:50%}
+.cyber-phishing{background:#f5f4ef;color:#29332c;border-radius:12px;padding:23px;box-shadow:0 25px 60px #0005;transform:rotate(-2deg)}
+.cyber-phishing__top{display:flex;justify-content:space-between;gap:10px;color:#758078;font-size:10px;margin-bottom:17px}
+.cyber-phishing__mail{background:#fff;border:1px solid #e1e3dc;border-radius:8px;padding:16px}
+.cyber-phishing__sender{font-size:10px;color:#6e7a71;border-bottom:1px solid #edf0eb;padding-bottom:12px;margin-bottom:14px}
+.cyber-phishing__subject{font-size:15px;font-weight:700;margin-bottom:10px}
+.cyber-phishing__copy{font-size:11px;line-height:1.6;color:#68746b}
+.cyber-phishing__warning{margin-top:14px;padding:10px;border-radius:5px;background:#f9e9e5;color:#a34c3c;font-size:10px;font-weight:700}
+.cyber-phishing__flags{display:flex;gap:7px;margin-top:15px;flex-wrap:wrap}
+.cyber-phishing__flags span{background:#ecefe9;color:#667269;border-radius:4px;padding:6px 8px;font-size:9px}
+.cyber-routine{background:#111d17;border:1px solid #34483a;border-radius:12px;padding:25px;box-shadow:0 25px 60px #0006;transform:rotate(2deg)}
+.cyber-routine__head{display:flex;justify-content:space-between;color:#9db3a2;font-size:10px;letter-spacing:.1em;margin-bottom:20px}
+.cyber-routine__item{display:flex;align-items:center;gap:11px;border-top:1px solid #34483a;padding:13px 0;color:#d5e1d8;font-size:11px}
+.cyber-routine__check{width:20px;height:20px;display:grid;place-items:center;border-radius:5px;background:#294b34;color:#a9d7b1;font-weight:700}
+.cyber-routine__tag{margin-left:auto;color:#9bc8a5;font:9px monospace}
+@media(max-width:560px){.cyber-visual{max-width:390px}.cyber-shield,.cyber-access,.cyber-phishing,.cyber-routine{transform:none}.cyber-shield{min-height:260px}}
+</style>
 </head>
-<body>
-
+<body class="training-detail-page">
 <header id="site-header"></header>
 
-<section class="page-header has-banner banner-tall" style="background-image:url('/images/banners/formation-cybersecurite.jpg');">
-  <div class="wrap">
-    <div class="banner-text">
-    <div class="eyebrow-line"><span class="dot"></span> FORMATIONS</div>
+<section class="page-header has-banner banner-tall office-hero" style="background-image:url('/images/banners/formation-cybersecurite.jpg');">
+  <div class="wrap"><div class="banner-text">
+    <div class="eyebrow-line"><span class="dot"></span> FORMATIONS <span class="office-hero__index">/ 05</span></div>
     <h1>Formation Cybersécurité</h1>
     <p>Comprendre les bases de la sécurité informatique et les bons réflexes à adopter.</p>
+    <div class="office-hero__actions">
+      <a class="btn-primary" href="#programme">Explorer le programme <span aria-hidden="true">↘</span></a>
+      <a class="office-text-link" href="/contact.html?service=Formation%20Cybers%C3%A9curit%C3%A9">Échanger sur la formation <span>↗</span></a>
+    </div>
+  </div></div>
+  <div class="office-hero__foot"><span>PRÉVENTION / PROTECTION / RÉFLEXES NUMÉRIQUES</span><span>SOFTENER LAB — FORMATION</span></div>
+</section>
+
+<section class="office-intro" data-reveal>
+  <div class="wrap office-intro__grid">
+    <p class="office-kicker">01 — L'APPROCHE</p>
+    <h2>Faire de la sécurité numérique un réflexe au quotidien.</h2>
+    <div class="office-intro__copy">
+      <p>Une introduction pratique aux principes de la cybersécurité : comment repérer un risque, protéger ses accès et ses données, et adopter de bonnes pratiques au quotidien.</p>
+      <p>La formation aide à reconnaître les situations à risque et à prendre des habitudes simples pour mieux protéger ses usages numériques, au travail comme à la maison.</p>
+      <a class="office-inline-link" href="#programme">Voir les axes de formation <span>↘</span></a>
     </div>
   </div>
 </section>
 
-<section class="services is-compact">
+<section class="office-program" id="programme">
   <div class="wrap">
-    <div class="service-row is-desc-only">
-      <div class="service-desc">Une introduction pratique aux principes de la cybersécurité : comment repérer un risque, protéger ses accès et ses données, et adopter de bonnes pratiques au quotidien.</div>
+    <div class="office-section-heading" data-reveal>
+      <div><p class="office-kicker">02 — LE PROGRAMME</p><h2>Quatre axes pour adopter <em>les bons réflexes.</em></h2></div>
+      <p>Des principes essentiels à la protection des usages quotidiens, avec une approche accessible et orientée vers la prévention.</p>
     </div>
+
+    <article class="office-module" data-reveal>
+      <div class="office-module__visual"><div class="cyber-visual"><div class="cyber-shield"><div class="cyber-shield__icon">✓</div><div class="cyber-shield__label">SÉCURITÉ NUMÉRIQUE / PRINCIPES ESSENTIELS</div></div></div><span class="office-visual__caption">COMPRENDRE LES RISQUES POUR MIEUX LES ANTICIPER</span></div>
+      <div class="office-module__content"><p class="office-kicker">AXE 01 — FONDAMENTAUX</p><h3>Principes de base</h3><p>Découvrir les notions essentielles de la cybersécurité, comprendre les menaces courantes et acquérir le vocabulaire nécessaire pour identifier les principaux risques liés aux usages numériques.</p><span class="office-module__number">01</span></div>
+    </article>
+
+    <article class="office-module office-module--reverse" data-reveal>
+      <div class="office-module__visual"><div class="cyber-visual"><div class="cyber-access"><div class="cyber-access__top"><span>ESPACE PERSONNEL</span><span>02 / 04</span></div><div class="cyber-access__title">Sécuriser ses accès</div><div class="cyber-access__field"><span>Mot de passe</span><span>••••••••••</span></div><div class="cyber-access__field"><span>Vérification supplémentaire</span><strong>Activée</strong></div><div class="cyber-access__secure"><i></i> Accès renforcé par une deuxième vérification</div></div></div><span class="office-visual__caption">RENFORCER LA PROTECTION DE SES COMPTES</span></div>
+      <div class="office-module__content"><p class="office-kicker">AXE 02 — AUTHENTIFICATION</p><h3>Protection des accès</h3><p>Adopter de bonnes pratiques pour créer et gérer ses mots de passe, puis comprendre l'intérêt de l'authentification à deux facteurs pour renforcer la sécurité de ses comptes.</p><span class="office-module__number">02</span></div>
+    </article>
+
+    <article class="office-module" data-reveal>
+      <div class="office-module__visual"><div class="cyber-visual"><div class="cyber-phishing"><div class="cyber-phishing__top"><span>ANALYSE D'UN MESSAGE</span><span>03 / 04</span></div><div class="cyber-phishing__mail"><div class="cyber-phishing__sender">Expéditeur : service-verification@exemple…</div><div class="cyber-phishing__subject">Action urgente requise</div><p class="cyber-phishing__copy">Un message inattendu qui demande une action immédiate ou des informations confidentielles mérite une vérification attentive.</p><div class="cyber-phishing__warning">! Signaux d'alerte à examiner avant de cliquer</div></div><div class="cyber-phishing__flags"><span>Expéditeur inhabituel</span><span>Urgence excessive</span><span>Lien douteux</span></div></div></div><span class="office-visual__caption">REPÉRER LES INDICES D'UN MESSAGE FRAUDULEUX</span></div>
+      <div class="office-module__content"><p class="office-kicker">AXE 03 — VIGILANCE</p><h3>Reconnaître le phishing</h3><p>Apprendre à repérer les tentatives d'arnaque par message ou par courriel, identifier les signaux suspects et connaître les bons réflexes à adopter avant de cliquer ou de transmettre une information.</p><span class="office-module__number">03</span></div>
+    </article>
+
+    <article class="office-module office-module--reverse" data-reveal>
+      <div class="office-module__visual"><div class="cyber-visual"><div class="cyber-routine"><div class="cyber-routine__head"><span>ROUTINE DE PROTECTION</span><span>04 / 04</span></div><div class="cyber-routine__item"><span class="cyber-routine__check">✓</span> Maintenir ses appareils à jour <span class="cyber-routine__tag">APPAREILS</span></div><div class="cyber-routine__item"><span class="cyber-routine__check">✓</span> Utiliser les réseaux avec prudence <span class="cyber-routine__tag">RÉSEAUX</span></div><div class="cyber-routine__item"><span class="cyber-routine__check">✓</span> Protéger et sauvegarder ses données <span class="cyber-routine__tag">DONNÉES</span></div></div></div><span class="office-visual__caption">INTÉGRER LA PRÉVENTION DANS SES HABITUDES</span></div>
+      <div class="office-module__content"><p class="office-kicker">AXE 04 — PRÉVENTION</p><h3>Bonnes pratiques au quotidien</h3><p>Adopter des habitudes utiles pour protéger ses appareils, utiliser les réseaux avec prudence et préserver ses données personnelles ou professionnelles, à la maison comme au travail.</p><span class="office-module__number">04</span></div>
+    </article>
   </div>
 </section>
 
-<!--GALLERY title="Aperçu de la formation" lead="Un aperçu des supports et des exercices de cette formation."-->
+<section class="office-skills" data-reveal><div class="wrap"><div class="office-skills__heading"><p class="office-kicker">03 — SYNTHÈSE</p><h2>Les réflexes essentiels pour <em>mieux se protéger.</em></h2></div><div class="office-skills__list">
+  <div><span>01</span><h3>Identifier les menaces</h3><p>Comprendre les risques courants et reconnaître les situations suspectes.</p></div>
+  <div><span>02</span><h3>Sécuriser ses comptes</h3><p>Utiliser des mots de passe adaptés et renforcer l'authentification.</p></div>
+  <div><span>03</span><h3>Détecter les arnaques</h3><p>Repérer les indices du phishing et réagir avec prudence.</p></div>
+  <div><span>04</span><h3>Protéger ses données</h3><p>Adopter des pratiques plus sûres sur ses appareils et ses réseaux.</p></div>
+</div></div></section>
 
-<section class="services">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Ce qui est couvert</h2>
-      <p>Les grands points abordés pendant la formation.</p>
-    </div>
-    <div class="content-grid">
-      <div class="content-card">
-        <h3>Principes de base</h3>
-        <p>Menaces courantes et vocabulaire essentiel.</p>
-      </div>
-      <div class="content-card">
-        <h3>Protection des accès</h3>
-        <p>Mots de passe, authentification à deux facteurs.</p>
-      </div>
-      <div class="content-card">
-        <h3>Reconnaître le phishing</h3>
-        <p>Repérer les tentatives d'arnaque et savoir comment réagir.</p>
-      </div>
-      <div class="content-card">
-        <h3>Bonnes pratiques au quotidien</h3>
-        <p>Appareils, réseaux et données, au travail comme à la maison.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!--PRICE service="Formation Cybersécurité"-->
+<section class="office-cta" data-reveal><div class="wrap"><div class="office-cta__box">
+  <p class="office-kicker">SOFTENER LAB — FORMATION</p><h2>Faites de la cybersécurité un réflexe.</h2>
+  <p>Découvrez les axes de la formation Cybersécurité et échangez avec notre équipe sur vos besoins d'apprentissage.</p>
+  <a class="btn-primary" href="/contact.html?service=Formation%20Cybers%C3%A9curit%C3%A9">Nous contacter <span aria-hidden="true">↗</span></a>
+  <span class="office-cta__mark" aria-hidden="true">SL</span>
+</div></div></section>
 
 <footer id="site-footer"></footer>
 <script type="module" src="/src/main.js"></script>

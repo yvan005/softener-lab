@@ -1,65 +1,183 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formation Graphique & Design — Softener Lab</title>
-<meta name="description" content="Formation Graphique et Design : les bases des logiciels de création graphique pour produire vos propres visuels.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formation Graphique &amp; Design — Softener Lab</title>
+  <meta name="description" content="Découvrez les bases de la retouche photo, de la mise en page, des visuels vectoriels et des principes du design.">
+  <style>
+    /* Styles complémentaires propres à cette page */
+    .graphic-visual{position:relative;isolation:isolate;min-height:380px;overflow:hidden;border-radius:8px;background:#111b19;display:grid;place-items:center;padding:34px}
+    .graphic-visual::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 75% 20%,rgba(61,220,132,.18),transparent 42%),linear-gradient(145deg,#17251e,#0b1110)}
+    .graphic-visual__caption{position:absolute;left:20px;bottom:17px;color:rgba(255,255,255,.62);font: .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    .photo-board{width:min(100%,410px);height:260px;position:relative}
+    .photo-board__back{position:absolute;inset:8px 24px 20px 8px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:linear-gradient(135deg,#d6e1d8 0 35%,#71917b 35% 58%,#263d32 58%);transform:rotate(-7deg);box-shadow:0 25px 50px #0008}
+    .photo-board__front{position:absolute;right:0;bottom:0;width:58%;height:76%;border:8px solid #f1f2ed;border-radius:5px;background:linear-gradient(155deg,transparent 0 42%,rgba(10,35,24,.3) 43%),radial-gradient(ellipse at 65% 35%,#d9b77e 0 13%,transparent 14%),linear-gradient(135deg,#b6cbb8,#436b55 58%,#203b30);box-shadow:0 20px 40px #0009}
+    .photo-board__tool{position:absolute;left:0;top:30px;width:44%;padding:14px;background:rgba(245,247,241,.94);border-radius:6px;box-shadow:0 14px 30px #0006;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .photo-board__tool i{height:22px;border-radius:3px;background:#dce5dc}.photo-board__tool i:nth-child(2),.photo-board__tool i:nth-child(5){background:#6a9878}
+    .layout-board{width:min(100%,420px);height:270px;background:#f2f1e9;border-radius:5px;box-shadow:0 28px 60px #0008;transform:rotate(-3deg);padding:24px;display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr .65fr;gap:12px}
+    .layout-board__cover{grid-row:1/3;background:linear-gradient(160deg,#1d4935 0 42%,#9db99f 42% 44%,#e0e6d9 44%);padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+    .layout-board__cover b{font:600 1.5rem/1.05 var(--display);max-width:8ch}
+    .layout-board__cover span{font:8px var(--mono);margin-top:10px;letter-spacing:.1em}
+    .layout-board__block{background:#dce5dc;padding:12px;display:flex;flex-direction:column;gap:7px}
+    .layout-board__block i{height:5px;background:#9eafa0;border-radius:4px}.layout-board__block i:nth-child(2){width:70%}.layout-board__block i:nth-child(3){width:85%}
+    .vector-board{width:min(100%,420px);height:270px;position:relative;display:grid;place-items:center}
+    .vector-board__shape{position:absolute;width:190px;height:190px;border:2px solid rgba(255,255,255,.35);transform:rotate(45deg);border-radius:28px}
+    .vector-board__shape--two{width:135px;height:135px;border-color:#3ddc84;transform:rotate(15deg);border-radius:50%}
+    .vector-board__mark{font:600 6rem/1 var(--display);color:#f0f4ec;letter-spacing:-.12em;text-shadow:0 12px 28px #0008}
+    .vector-board__nodes{position:absolute;inset:12%;border:1px dashed rgba(255,255,255,.22);border-radius:50%}
+    .vector-board__nodes i{position:absolute;width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 14px #3ddc84}
+    .vector-board__nodes i:nth-child(1){top:0;left:50%}.vector-board__nodes i:nth-child(2){right:0;top:50%}.vector-board__nodes i:nth-child(3){bottom:0;left:50%}.vector-board__nodes i:nth-child(4){left:0;top:50%}
+    .principles-board{width:min(100%,420px);display:grid;grid-template-columns:1fr 1fr;gap:12px;transform:rotate(2deg)}
+    .principles-board__tile{min-height:112px;padding:18px;border:1px solid rgba(255,255,255,.15);border-radius:7px;background:rgba(255,255,255,.06);display:flex;flex-direction:column;justify-content:space-between}
+    .principles-board__tile strong{font:600 1.8rem var(--display);color:#fff}
+    .principles-board__tile span{font: .62rem var(--mono);letter-spacing:.1em;color:#a8b9ac}
+    .principles-board__swatches{display:flex;gap:6px}.principles-board__swatches i{width:28px;height:28px;border-radius:50%;background:#3ddc84}.principles-board__swatches i:nth-child(2){background:#d9e3d8}.principles-board__swatches i:nth-child(3){background:#6b8f78}.principles-board__swatches i:nth-child(4){background:#263d32}
+    @media(max-width:560px){.graphic-visual{min-height:280px;padding:22px 14px}.photo-board{height:220px}.layout-board{height:220px;padding:16px;gap:8px}.vector-board{height:220px}.vector-board__mark{font-size:4.8rem}.principles-board__tile{min-height:95px;padding:13px}.principles-board__tile strong{font-size:1.45rem}}
+  </style>
 </head>
-<body>
+<body class="training-detail-page">
 
-<header id="site-header"></header>
+  <header id="site-header"></header>
 
-<section class="page-header has-banner banner-tall" style="background-image:url('/images/banners/formation-graphique-design.jpg');">
-  <div class="wrap">
-    <div class="banner-text">
-    <div class="eyebrow-line"><span class="dot"></span> FORMATIONS</div>
-    <h1>Formation Graphique & Design</h1>
-    <p>Les bases des logiciels de création graphique, pour produire vos propres visuels.</p>
-    </div>
-  </div>
-</section>
-
-<section class="services is-compact">
-  <div class="wrap">
-    <div class="service-row is-desc-only">
-      <div class="service-desc">Une formation pratique sur les logiciels de référence, pour être autonome sur vos supports courants : retouche photo, mise en page de documents, création de visuels vectoriels.</div>
-    </div>
-  </div>
-</section>
-
-<!--GALLERY title="Aperçu de la formation" lead="Un aperçu des supports et des exercices de cette formation."-->
-
-<section class="services">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Ce qui est couvert</h2>
-      <p>Les grands points abordés pendant la formation.</p>
-    </div>
-    <div class="content-grid">
-      <div class="content-card">
-        <h3>Retouche photo</h3>
-        <p>Bases de Photoshop : retouche, montage, préparation pour le web ou l'impression.</p>
+  <section class="page-header has-banner banner-tall office-hero" style="background-image:url('/images/banners/formation-graphique-design.jpg');">
+    <div class="wrap">
+      <div class="banner-text">
+        <div class="eyebrow-line"><span class="dot"></span> FORMATIONS <span class="office-hero__index">/ 02</span></div>
+        <h1>Donnez forme à vos <span style="color:var(--green)">idées.</span></h1>
+        <p>Explorez les bases de la création graphique : retoucher une image, composer une mise en page et concevoir des visuels cohérents.</p>
+        <div class="office-hero__actions">
+          <a class="btn-primary" href="#programme">Découvrir le programme <span aria-hidden="true">↘</span></a>
+          <a class="office-text-link" href="/contact.html?service=Formation%20Graphique%20%26%20Design">Nous contacter <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <div class="content-card">
-        <h3>Mise en page</h3>
-        <p>Bases d'InDesign : documents multipages, gabarits, cohérence visuelle.</p>
-      </div>
-      <div class="content-card">
-        <h3>Visuels vectoriels</h3>
-        <p>Logos, icônes et illustrations simples.</p>
-      </div>
-      <div class="content-card">
-        <h3>Principes du design</h3>
-        <p>Couleurs, typographie et composition, pour des visuels équilibrés.</p>
+      <div class="office-hero__foot"><span>CRÉATION GRAPHIQUE</span><span>APPRENDRE · PRATIQUER · CRÉER</span></div>
+    </div>
+  </section>
+
+  <section class="office-intro" data-reveal>
+    <div class="wrap office-intro__grid">
+      <p class="office-kicker">01 / L’APPROCHE</p>
+      <h2>Créer avec méthode. Communiquer avec impact.</h2>
+      <div class="office-intro__copy">
+        <p>Cette formation aborde les fondamentaux des logiciels de création graphique et les principes qui permettent de produire des supports visuels soignés.</p>
+        <p>Du travail de l’image à la composition d’une page, vous découvrez les étapes essentielles pour gagner en autonomie dans la réalisation de vos visuels.</p>
+        <a class="office-inline-link" href="#programme">Explorer les modules <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!--PRICE service="Formation Graphique & Design"-->
+  <section class="office-program" id="programme">
+    <div class="wrap">
+      <div class="office-section-heading" data-reveal>
+        <div>
+          <p class="office-kicker">02 / LE PROGRAMME</p>
+          <h2>Quatre dimensions de la <em>création.</em></h2>
+        </div>
+        <p>Un parcours organisé autour de quatre domaines complémentaires, de la préparation des images à la construction d’une identité visuelle équilibrée.</p>
+      </div>
 
-<footer id="site-footer"></footer>
-<script type="module" src="/src/main.js"></script>
+      <article class="office-module" data-reveal>
+        <div class="graphic-visual">
+          <div class="photo-board" aria-hidden="true">
+            <div class="photo-board__back"></div>
+            <div class="photo-board__front"></div>
+            <div class="photo-board__tool"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <span class="graphic-visual__caption">Image · Retouche · Montage</span>
+        </div>
+        <div class="office-module__content">
+          <p class="office-kicker">MODULE 01 / IMAGE</p>
+          <h3>Retouche photo</h3>
+          <p>Découvrez les bases de Photoshop pour retoucher une photographie, réaliser un montage et préparer une image destinée au web ou à l’impression.</p>
+          <span class="office-module__number">01</span>
+        </div>
+      </article>
+
+      <article class="office-module office-module--reverse" data-reveal>
+        <div class="graphic-visual">
+          <div class="layout-board" aria-hidden="true">
+            <div class="layout-board__cover"><b>La mise en page</b><span>ÉDITION · COMPOSITION</span></div>
+            <div class="layout-board__block"><i></i><i></i><i></i></div>
+            <div class="layout-board__block"><i></i><i></i><i></i></div>
+          </div>
+          <span class="graphic-visual__caption">Grille · Gabarit · Document</span>
+        </div>
+        <div class="office-module__content">
+          <p class="office-kicker">MODULE 02 / ÉDITION</p>
+          <h3>Mise en page</h3>
+          <p>Initiez-vous à InDesign : structurez des documents multipages, utilisez des gabarits et construisez une présentation visuelle cohérente.</p>
+          <span class="office-module__number">02</span>
+        </div>
+      </article>
+
+      <article class="office-module" data-reveal>
+        <div class="graphic-visual">
+          <div class="vector-board" aria-hidden="true">
+            <div class="vector-board__nodes"><i></i><i></i><i></i><i></i></div>
+            <div class="vector-board__shape"></div>
+            <div class="vector-board__shape vector-board__shape--two"></div>
+            <div class="vector-board__mark">Aa</div>
+          </div>
+          <span class="graphic-visual__caption">Formes · Symboles · Illustration</span>
+        </div>
+        <div class="office-module__content">
+          <p class="office-kicker">MODULE 03 / VECTORIEL</p>
+          <h3>Visuels vectoriels</h3>
+          <p>Abordez la création de logos, d’icônes et d’illustrations simples à partir de formes et d’éléments graphiques vectoriels.</p>
+          <span class="office-module__number">03</span>
+        </div>
+      </article>
+
+      <article class="office-module office-module--reverse" data-reveal>
+        <div class="graphic-visual">
+          <div class="principles-board" aria-hidden="true">
+            <div class="principles-board__tile"><strong>Aa</strong><span>TYPOGRAPHIE</span></div>
+            <div class="principles-board__tile"><div class="principles-board__swatches"><i></i><i></i><i></i><i></i></div><span>COULEURS</span></div>
+            <div class="principles-board__tile"><strong style="font-size:2.4rem;letter-spacing:.08em">▦</strong><span>COMPOSITION</span></div>
+            <div class="principles-board__tile"><strong style="color:var(--green)">01—04</strong><span>ÉQUILIBRE VISUEL</span></div>
+          </div>
+          <span class="graphic-visual__caption">Couleur · Typographie · Composition</span>
+        </div>
+        <div class="office-module__content">
+          <p class="office-kicker">MODULE 04 / CULTURE VISUELLE</p>
+          <h3>Principes du design</h3>
+          <p>Comprenez les bases de la couleur, de la typographie et de la composition afin de créer des visuels plus lisibles et équilibrés.</p>
+          <span class="office-module__number">04</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="office-skills" data-reveal>
+    <div class="wrap">
+      <div class="office-skills__heading">
+        <p class="office-kicker">03 / À L’ISSUE DU PARCOURS</p>
+        <h2>Des bases pour <em>créer en autonomie.</em></h2>
+      </div>
+      <div class="office-skills__list">
+        <div><span>01</span><h3>Travailler une image</h3><p>Réaliser des retouches et des montages simples, puis préparer les fichiers pour leur destination.</p></div>
+        <div><span>02</span><h3>Structurer un document</h3><p>Organiser une mise en page multipage et maintenir une cohérence visuelle.</p></div>
+        <div><span>03</span><h3>Créer des éléments graphiques</h3><p>Concevoir des logos, des icônes et des illustrations simples.</p></div>
+        <div><span>04</span><h3>Composer un visuel équilibré</h3><p>Appliquer les principes de couleur, de typographie et de composition.</p></div>
+      </div>
+      <p class="office-skills__note">Les compétences présentées correspondent aux thèmes détaillés dans le programme de cette page.</p>
+    </div>
+  </section>
+
+  <section class="office-cta" data-reveal>
+    <div class="wrap">
+      <div class="office-cta__box">
+        <p class="office-kicker">04 / PASSEZ À LA PRATIQUE</p>
+        <h2>Votre prochaine idée mérite d’être créée.</h2>
+        <p>Vous souhaitez en savoir plus sur la formation Graphique &amp; Design ? Contactez Softener Lab pour échanger sur votre projet.</p>
+        <a class="btn-primary" href="/contact.html?service=Formation%20Graphique%20%26%20Design">Contacter Softener Lab <span aria-hidden="true">↗</span></a>
+        <span class="office-cta__mark" aria-hidden="true">G+D</span>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

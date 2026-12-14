@@ -5,59 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formation SEO International — Softener Lab</title>
 <meta name="description" content="Formation SEO international : rendre votre site visible sur les moteurs de recherche, dans plusieurs pays et plusieurs langues.">
+
+<style>
+/* Visuels éditoriaux propres à la page SEO International */
+.seo-visual{width:min(100%,470px);position:relative;color:#18211d;font-family:Arial,sans-serif}
+.seo-search{background:#f4f6f2;border-radius:10px;padding:24px;box-shadow:0 25px 60px #0005;transform:rotate(-2deg)}
+.seo-search__top{display:flex;justify-content:space-between;align-items:center;color:#6d7770;font-size:11px;margin-bottom:22px}
+.seo-search__query{background:#fff;border:1px solid #dce2dc;border-radius:6px;padding:13px 15px;color:#29342d;font-size:13px;margin-bottom:15px}
+.seo-search__row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #e1e6e0}
+.seo-search__flag{width:27px;height:27px;border-radius:50%;background:#d8eadb;display:grid;place-items:center;color:#256b42;font-size:10px;font-weight:bold}
+.seo-search__row strong{display:block;font-size:11px;margin-bottom:4px}
+.seo-search__row small{font-size:9px;color:#7c877f}
+.seo-search__tag{margin-left:auto;font-size:9px;color:#2e7950;background:#e2f1e5;padding:5px 7px;border-radius:20px}
+.seo-code{background:#111b18;border:1px solid #34443b;border-radius:10px;padding:26px 24px;box-shadow:0 25px 60px #0006;transform:rotate(2deg);color:#d5e1d8}
+.seo-code__bar{display:flex;gap:6px;margin-bottom:25px}
+.seo-code__bar i{width:7px;height:7px;border-radius:50%;background:#718078}
+.seo-code__line{height:8px;border-radius:5px;background:#53665a;margin:13px 0}
+.seo-code__line:nth-child(2){width:78%;background:#83bd91}
+.seo-code__line:nth-child(3){width:58%}
+.seo-code__line:nth-child(4){width:88%;background:#779b82}
+.seo-code__line:nth-child(5){width:42%}
+.seo-code__line:nth-child(6){width:69%;background:#83bd91}
+.seo-code__label{font:10px monospace;color:#9bb4a2;margin:22px 0 10px}
+.seo-content{background:#f3f5f1;border-radius:10px;padding:26px;box-shadow:0 25px 60px #0005;transform:rotate(-2deg)}
+.seo-content__head{font-size:10px;color:#718078;letter-spacing:.1em;margin-bottom:18px}
+.seo-content__title{font-size:23px;line-height:1.1;font-weight:700;max-width:260px;color:#25332a;margin-bottom:18px}
+.seo-content__text{height:7px;border-radius:5px;background:#d5ddd5;margin:9px 0;width:94%}
+.seo-content__text:nth-of-type(4){width:76%}
+.seo-content__text:nth-of-type(5){width:85%}
+.seo-content__locale{display:flex;gap:7px;margin-top:22px}
+.seo-content__locale span{font-size:9px;padding:7px 9px;border-radius:4px;background:#dce9de;color:#315b3e}
+.seo-chart{background:#f4f6f2;border-radius:10px;padding:25px;box-shadow:0 25px 60px #0005;transform:rotate(2deg)}
+.seo-chart__top{display:flex;justify-content:space-between;font-size:11px;color:#637168;margin-bottom:22px}
+.seo-chart__value{font-size:32px;font-weight:700;color:#203c2a}
+.seo-chart__delta{font-size:10px;color:#398154;background:#e0efe3;padding:6px 8px;border-radius:20px}
+.seo-chart__graph{height:145px;display:flex;align-items:end;gap:9px;border-bottom:1px solid #cbd5cc;padding:0 4px 1px;margin-top:16px}
+.seo-chart__graph i{display:block;flex:1;background:#9bc8a5;border-radius:4px 4px 0 0}
+.seo-chart__graph i:nth-child(1){height:25%}.seo-chart__graph i:nth-child(2){height:38%}
+.seo-chart__graph i:nth-child(3){height:32%}.seo-chart__graph i:nth-child(4){height:54%}
+.seo-chart__graph i:nth-child(5){height:49%}.seo-chart__graph i:nth-child(6){height:68%}
+.seo-chart__graph i:nth-child(7){height:82%}.seo-chart__graph i:nth-child(8){height:100%;background:#4d9661}
+@media(max-width:560px){
+ .seo-visual{max-width:390px}
+ .seo-search,.seo-code,.seo-content,.seo-chart{transform:none}
+}
+</style>
 </head>
-<body>
+<body class="training-detail-page">
 
 <header id="site-header"></header>
 
-<section class="page-header has-banner banner-tall" style="background-image:url('/images/banners/formation-seo-international.jpg');">
+<section class="page-header has-banner banner-tall office-hero" style="background-image:url('/images/banners/formation-seo-international.jpg');">
   <div class="wrap">
     <div class="banner-text">
-    <div class="eyebrow-line"><span class="dot"></span> FORMATIONS</div>
-    <h1>Formation SEO International</h1>
-    <p>Rendre votre site visible sur les moteurs de recherche, dans plusieurs pays et plusieurs langues.</p>
+      <div class="eyebrow-line"><span class="dot"></span> FORMATIONS <span class="office-hero__index">/ 03</span></div>
+      <h1>Formation SEO International</h1>
+      <p>Rendre votre site visible sur les moteurs de recherche, dans plusieurs pays et plusieurs langues.</p>
+      <div class="office-hero__actions">
+        <a class="btn-primary" href="#programme">Explorer le programme <span aria-hidden="true">↘</span></a>
+        <a class="office-text-link" href="/contact.html?service=Formation%20SEO%20International">Échanger sur la formation <span>↗</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="office-hero__foot"><span>VISIBILITÉ / RECHERCHE / INTERNATIONAL</span><span>SOFTENER LAB — FORMATION</span></div>
+</section>
+
+<section class="office-intro" data-reveal>
+  <div class="wrap office-intro__grid">
+    <p class="office-kicker">01 — L'APPROCHE</p>
+    <h2>Penser le référencement au-delà des frontières.</h2>
+    <div class="office-intro__copy">
+      <p>On couvre le référencement naturel sous l'angle multi-marché : optimisation technique, contenu, mots-clés adaptés à chaque langue et chaque pays ciblé, sans dépendre de la publicité payante.</p>
+      <p>L'objectif est de comprendre les principaux leviers qui permettent de travailler la visibilité d'un site auprès de plusieurs audiences.</p>
+      <a class="office-inline-link" href="#programme">Voir les axes de formation <span>↘</span></a>
     </div>
   </div>
 </section>
 
-<section class="services is-compact">
+<section class="office-program" id="programme">
   <div class="wrap">
-    <div class="service-row is-desc-only">
-      <div class="service-desc">On couvre le référencement naturel sous l'angle multi-marché : optimisation technique, contenu, mots-clés adaptés à chaque langue et chaque pays ciblé, sans dépendre de la publicité payante.</div>
+    <div class="office-section-heading" data-reveal>
+      <div>
+        <p class="office-kicker">02 — LE PROGRAMME</p>
+        <h2>Quatre axes pour une présence <em>internationale.</em></h2>
+      </div>
+      <p>Les grands points abordés pendant la formation, de la recherche des requêtes jusqu'au suivi des résultats.</p>
     </div>
-  </div>
-</section>
 
-<!--GALLERY title="Aperçu de la formation" lead="Un aperçu des supports et des exercices de cette formation."-->
-
-<section class="services">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Ce qui est couvert</h2>
-      <p>Les grands points abordés pendant la formation.</p>
-    </div>
-    <div class="content-grid">
-      <div class="content-card">
+    <article class="office-module" data-reveal>
+      <div class="office-module__visual">
+        <div class="seo-visual">
+          <div class="seo-search">
+            <div class="seo-search__top"><span>RECHERCHE PAR MARCHÉ</span><span>01 / 04</span></div>
+            <div class="seo-search__query">⌕  mots-clés et intentions de recherche</div>
+            <div class="seo-search__row"><span class="seo-search__flag">FR</span><div><strong>Marché francophone</strong><small>Requêtes adaptées à la langue</small></div><span class="seo-search__tag">FR</span></div>
+            <div class="seo-search__row"><span class="seo-search__flag">EN</span><div><strong>Marché anglophone</strong><small>Habitudes de recherche locales</small></div><span class="seo-search__tag">EN</span></div>
+            <div class="seo-search__row"><span class="seo-search__flag">ES</span><div><strong>Marché hispanophone</strong><small>Variantes et expressions ciblées</small></div><span class="seo-search__tag">ES</span></div>
+          </div>
+        </div>
+        <span class="office-visual__caption">IDENTIFIER LES REQUÊTES PERTINENTES</span>
+      </div>
+      <div class="office-module__content">
+        <p class="office-kicker">AXE 01 — ANALYSE</p>
         <h3>Recherche de mots-clés</h3>
-        <p>Par marché et par langue, selon les habitudes de recherche locales.</p>
+        <p>Identifier les mots-clés par marché et par langue, en tenant compte des habitudes de recherche locales des audiences ciblées.</p>
+        <span class="office-module__number">01</span>
       </div>
-      <div class="content-card">
+    </article>
+
+    <article class="office-module office-module--reverse" data-reveal>
+      <div class="office-module__visual">
+        <div class="seo-visual">
+          <div class="seo-code">
+            <div class="seo-code__bar"><i></i><i></i><i></i></div>
+            <div class="seo-code__label">STRUCTURE DU SITE / OPTIMISATION</div>
+            <div class="seo-code__line"></div><div class="seo-code__line"></div>
+            <div class="seo-code__line"></div><div class="seo-code__line"></div>
+            <div class="seo-code__line"></div>
+            <div class="seo-code__label">VITESSE · BALISAGE · ORGANISATION</div>
+          </div>
+        </div>
+        <span class="office-visual__caption">AMÉLIORER LES BASES TECHNIQUES</span>
+      </div>
+      <div class="office-module__content">
+        <p class="office-kicker">AXE 02 — STRUCTURE</p>
         <h3>Optimisation technique</h3>
-        <p>Vitesse, structure du site, balisage pour les moteurs de recherche.</p>
+        <p>Aborder les éléments techniques qui influencent l'exploration et la compréhension d'un site : vitesse, structure et balisage pour les moteurs de recherche.</p>
+        <span class="office-module__number">02</span>
       </div>
-      <div class="content-card">
+    </article>
+
+    <article class="office-module" data-reveal>
+      <div class="office-module__visual">
+        <div class="seo-visual">
+          <div class="seo-content">
+            <div class="seo-content__head">STRATÉGIE ÉDITORIALE MULTILINGUE</div>
+            <div class="seo-content__title">Un contenu pensé pour chaque audience.</div>
+            <div class="seo-content__text"></div><div class="seo-content__text"></div><div class="seo-content__text"></div>
+            <div class="seo-content__locale"><span>FR / Français</span><span>EN / English</span><span>ES / Español</span></div>
+          </div>
+        </div>
+        <span class="office-visual__caption">ADAPTER LE CONTENU AUX AUDIENCES</span>
+      </div>
+      <div class="office-module__content">
+        <p class="office-kicker">AXE 03 — CONTENU</p>
         <h3>Contenu multilingue</h3>
-        <p>Stratégie de contenu adaptée à chaque audience visée.</p>
+        <p>Construire une stratégie de contenu adaptée à chaque audience visée, en prenant en compte la langue et le marché ciblé.</p>
+        <span class="office-module__number">03</span>
       </div>
-      <div class="content-card">
+    </article>
+
+    <article class="office-module office-module--reverse" data-reveal>
+      <div class="office-module__visual">
+        <div class="seo-visual">
+          <div class="seo-chart">
+            <div class="seo-chart__top"><span>TABLEAU DE SUIVI</span><span>PERFORMANCES</span></div>
+            <div style="display:flex;align-items:center;gap:12px"><strong class="seo-chart__value">SEO</strong><span class="seo-chart__delta">Suivre & ajuster</span></div>
+            <div class="seo-chart__graph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <span class="office-visual__caption">MESURER ET AJUSTER DANS LE TEMPS</span>
+      </div>
+      <div class="office-module__content">
+        <p class="office-kicker">AXE 04 — MESURE</p>
         <h3>Suivi des performances</h3>
-        <p>Positionnement, trafic, et ajustements dans le temps.</p>
+        <p>Observer le positionnement et le trafic, puis identifier les ajustements à effectuer au fil du temps.</p>
+        <span class="office-module__number">04</span>
       </div>
+    </article>
+  </div>
+</section>
+
+<section class="office-skills" data-reveal>
+  <div class="wrap">
+    <div class="office-skills__heading">
+      <p class="office-kicker">03 — SYNTHÈSE</p>
+      <h2>Les dimensions essentielles du <em>SEO international.</em></h2>
+    </div>
+    <div class="office-skills__list">
+      <div><span>01</span><h3>Comprendre les marchés</h3><p>Repérer les mots-clés et les habitudes de recherche selon les pays et les langues.</p></div>
+      <div><span>02</span><h3>Structurer son site</h3><p>Prendre en compte la vitesse, l'organisation et le balisage technique.</p></div>
+      <div><span>03</span><h3>Adapter ses contenus</h3><p>Définir une stratégie éditoriale en fonction des audiences visées.</p></div>
+      <div><span>04</span><h3>Suivre les résultats</h3><p>Analyser le positionnement et le trafic pour ajuster les actions.</p></div>
     </div>
   </div>
 </section>
 
-<!--PRICE service="Formation SEO International"-->
+<section class="office-cta" data-reveal>
+  <div class="wrap">
+    <div class="office-cta__box">
+      <p class="office-kicker">SOFTENER LAB — FORMATION</p>
+      <h2>Développez votre visibilité sur plusieurs marchés.</h2>
+      <p>Découvrez les axes de la formation SEO International et échangez avec notre équipe sur votre projet.</p>
+      <a class="btn-primary" href="/contact.html?service=Formation%20SEO%20International">Nous contacter <span aria-hidden="true">↗</span></a>
+      <span class="office-cta__mark" aria-hidden="true">SEO</span>
+    </div>
+  </div>
+</section>
 
 <footer id="site-footer"></footer>
 <script type="module" src="/src/main.js"></script>
