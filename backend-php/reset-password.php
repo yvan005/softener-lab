@@ -1,5 +1,6 @@
 <?php
 // reset-password.php
+require_once __DIR__ . '/includes/csrf.php';
 require_once __DIR__ . '/includes/db.php';
 
 $token   = $_GET['token'] ?? $_POST['token'] ?? '';
@@ -21,6 +22,9 @@ if ($token === '' || !$user || $isExpired) {
     $invalidLink = false;
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if (!csrf_valid()) {
+            $errors[] = 'Votre session a expiré. Rechargez la page et réessayez.';
+        } else {
         $password = $_POST['password'] ?? '';
         $confirm  = $_POST['password_confirm'] ?? '';
 
@@ -35,6 +39,7 @@ if ($token === '' || !$user || $isExpired) {
             );
             $upd->execute([$hash, $user['id']]);
             $success = true;
+        }
         }
     }
 }
@@ -83,6 +88,7 @@ if ($token === '' || !$user || $isExpired) {
       <?php endif; ?>
 
       <form class="form-box" method="post" action="reset-password.php">
+        <?= csrf_field() ?>
         <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
         <div class="form-row">
           <label for="password">Nouveau mot de passe</label>

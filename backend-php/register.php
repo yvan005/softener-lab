@@ -1,5 +1,6 @@
 <?php
 // register.php
+require_once __DIR__ . '/includes/csrf.php';
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/mailer.php';
 
@@ -7,6 +8,9 @@ $errors = [];
 $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_valid()) {
+        $errors[] = 'Votre session a expiré. Rechargez la page et réessayez.';
+    } else {
     $fullName = trim($_POST['full_name'] ?? '');
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -55,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = true;
         }
     }
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -94,6 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <?php endif; ?>
 
       <form class="form-box" method="post" action="register.php">
+        <?= csrf_field() ?>
         <div class="form-row">
           <label for="full_name">Nom complet</label>
           <input type="text" id="full_name" name="full_name" required value="<?= htmlspecialchars($_POST['full_name'] ?? '') ?>">

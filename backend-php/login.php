@@ -1,6 +1,6 @@
 <?php
 // login.php
-require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/csrf.php';
 require_once __DIR__ . '/includes/db.php';
 
 $errors = [];
@@ -8,6 +8,9 @@ $LOCK_THRESHOLD = 5;      // tentatives échouées avant verrouillage
 $LOCK_MINUTES   = 15;     // durée du verrouillage
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_valid()) {
+        $errors[] = 'Votre session a expiré. Rechargez la page et réessayez.';
+    } else {
     $email    = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
@@ -64,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: /dashboard.php');
         exit;
     }
+    }
 }
 ?>
 <!DOCTYPE html>
@@ -97,6 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php endif; ?>
 
     <form class="form-box" method="post" action="login.php">
+      <?= csrf_field() ?>
       <div class="form-row">
         <label for="email">Email</label>
         <input type="email" id="email" name="email" required value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">

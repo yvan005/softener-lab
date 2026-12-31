@@ -1,5 +1,6 @@
 <?php
 // forgot-password.php
+require_once __DIR__ . '/includes/csrf.php';
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/mailer.php';
 
@@ -7,6 +8,9 @@ $errors  = [];
 $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!csrf_valid()) {
+        $errors[] = 'Votre session a expiré. Rechargez la page et réessayez.';
+    } else {
     $email = trim($_POST['email'] ?? '');
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -30,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $success = true;
+    }
     }
 }
 ?>
@@ -71,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <?php endif; ?>
 
       <form class="form-box" method="post" action="forgot-password.php">
+        <?= csrf_field() ?>
         <div class="form-row">
           <label for="email">Email</label>
           <input type="email" id="email" name="email" required value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">

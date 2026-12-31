@@ -4,7 +4,7 @@
 // includes/config.template.php — ne modifie pas directement ce fichier sur
 // le serveur, tes changements seraient écrasés au prochain push.
 
-define('SITE_URL', 'http://softenerlab.freepage.cc');
+define('SITE_URL', 'https://softenerlab.freepage.cc');
 
 define('SMTP_HOST', 'smtp.gmail.com');
 define('SMTP_PORT', 587);

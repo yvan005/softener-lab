@@ -22,6 +22,11 @@
   <div class="wrap">
     <form class="form-box" id="contact-form" method="post" action="/contact.php">
       <div class="form-feedback" id="contact-feedback" hidden></div>
+      <div class="form-row honeypot" aria-hidden="true">
+        <label for="website">Ne pas remplir ce champ</label>
+        <input type="text" id="website" name="website"
+               tabindex="-1" autocomplete="off">
+      </div>
       <div class="form-row">
         <label for="name">Nom complet</label>
         <input type="text" id="name" name="name" required>

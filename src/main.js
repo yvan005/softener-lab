@@ -261,10 +261,29 @@ function mountContactForm() {
     }
 
     try {
+      // Récupération d'un jeton CSRF lié à la session du visiteur.
+      const tokenResponse = await fetch('/contact-token.php', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+      });
+
+      const tokenData = await tokenResponse.json();
+
+      if (!tokenResponse.ok || !tokenData.success || !tokenData.csrf_token) {
+        throw new Error('Impossible de vérifier la session.');
+      }
+
+      // Ajout du jeton aux données du formulaire.
+      const formData = new FormData(form);
+      formData.set('csrf_token', tokenData.csrf_token);
+
       const response = await fetch('/contact.php', {
         method: 'POST',
-        body: new FormData(form),
+        credentials: 'same-origin',
+        body: formData,
       });
+
       const data = await response.json();
 
       if (data.success) {

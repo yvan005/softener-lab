@@ -63,6 +63,36 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+// Protection CSRF : toute soumission doit provenir d'une session valide.
+if (!csrf_valid()) {
+    http_response_code(403);
+    echo json_encode([
+        'success' => false,
+        'errors' => ["Votre session a expiré ou le formulaire n'est plus valide. Rechargez la page et réessayez."]
+    ]);
+    exit;
+}
+
+// Vérification des types : seuls les champs texte sont acceptés.
+$textFields = ['website', 'name', 'company', 'email', 'service', 'message'];
+foreach ($textFields as $field) {
+    if (isset($_POST[$field]) && !is_string($_POST[$field])) {
+        http_response_code(422);
+        echo json_encode([
+            'success' => false,
+            'errors' => ["Format des données invalide."]
+        ]);
+        exit;
+    }
+}
+
+// Champ piège anti-robot : une valeur renseignée entraîne un rejet silencieux.
+$website = trim($_POST['website'] ?? '');
+if ($website !== '') {
+    echo json_encode(['success' => true]);
+    exit;
+}
+
 $name    = trim($_POST['name'] ?? '');
 $company = trim($_POST['company'] ?? '');
 $email   = trim($_POST['email'] ?? '');
@@ -70,16 +100,49 @@ $service = trim($_POST['service'] ?? '');
 $message = trim($_POST['message'] ?? '');
 
 $errors = [];
-if ($name === '') $errors[] = "Le nom est requis.";
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Adresse email invalide.";
-if ($message === '') $errors[] = "Le message est requis.";
-if ($service !== '' && !in_array($service, $allowedServices, true)) $errors[] = "Service concerné invalide.";
+
+if ($name === '') {
+    $errors[] = "Le nom est requis.";
+} elseif (mb_strlen($name, 'UTF-8') > 150) {
+    $errors[] = "Le nom ne doit pas dépasser 150 caractères.";
+}
+
+if ($company !== '' && mb_strlen($company, 'UTF-8') > 150) {
+    $errors[] = "L'entreprise ne doit pas dépasser 150 caractères.";
+}
+
+if ($email === '' || mb_strlen($email, 'UTF-8') > 254
+    || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = "Adresse email invalide ou trop longue.";
+}
+
+if ($message === '') {
+    $errors[] = "Le message est requis.";
+} elseif (mb_strlen($message, 'UTF-8') > 5000) {
+    $errors[] = "Le message ne doit pas dépasser 5000 caractères.";
+}
+
+if ($service !== '' && !in_array($service, $allowedServices, true)) {
+    $errors[] = "Service concerné invalide.";
+}
 
 if (!empty($errors)) {
     http_response_code(422);
     echo json_encode(['success' => false, 'errors' => $errors]);
     exit;
 }
+
+// Limitation simple : une soumission toutes les 30 secondes par session.
+$lastContactSubmit = (int) ($_SESSION['contact_last_submit'] ?? 0);
+if (time() - $lastContactSubmit < 30) {
+    http_response_code(429);
+    echo json_encode([
+        'success' => false,
+        'errors' => ["Veuillez patienter quelques secondes avant d'envoyer une nouvelle demande."]
+    ]);
+    exit;
+}
+$_SESSION['contact_last_submit'] = time();
 
 // Prestation choisie + tarif indicatif affiché au visiteur (champs du formulaire, pas du message) :
 // ajoutés en tête du message → visibles dans l'email, dans /admin-contact-messages.php et dans le brief
