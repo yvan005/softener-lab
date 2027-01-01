@@ -175,68 +175,225 @@ function prefillContactService() {
 function initServiceOffers() {
   const service = document.getElementById('service');
   if (!service) return;
-  const anchor = service.closest('.form-row') || service.parentElement;
 
+  const anchor = service.closest('.form-row') || service.parentElement;
   const row = document.createElement('div');
   row.className = 'form-row';
   row.id = 'offer-row';
   row.hidden = true;
+
   row.innerHTML = `
     <div class="offer-pick" hidden>
       <label for="offre">Prestation</label>
       <select id="offre" name="offre"></select>
     </div>
+    <div class="form-row" id="package-pick" hidden>
+      <label for="formule">Formule</label>
+      <select id="formule" name="formule">
+        <option value="">— Choisir une formule —</option>
+        <option value="Essentiel">Essentiel</option>
+        <option value="Business">Business</option>
+        <option value="Premium">Premium</option>
+      </select>
+    </div>
     <p class="offer-price" id="offer-price" aria-live="polite"></p>
     <p class="form-hint" id="offer-hint"></p>
     <input type="hidden" id="tarif" name="tarif">`;
+
   anchor.after(row);
 
   const pick = row.querySelector('.offer-pick');
   const offerSelect = row.querySelector('#offre');
+  const packagePick = row.querySelector('#package-pick');
+  const formulaSelect = row.querySelector('#formule');
   const priceLine = row.querySelector('#offer-price');
   const hint = row.querySelector('#offer-hint');
   const tarif = row.querySelector('#tarif');
-  let wanted = new URLSearchParams(window.location.search).get('offre');
 
-  const showPrice = (text) => {
-    tarif.value = text || '';
-    priceLine.textContent = text
-      ? `Tarif indicatif : ${text}`
-      : 'Choisissez une prestation pour voir son tarif indicatif.';
-    priceLine.classList.toggle('is-set', Boolean(text));
+  const params = new URLSearchParams(window.location.search);
+  const formElement = service.closest('form');
+  let wantedOffer = formElement?.dataset.initialOffer || params.get('offre');
+  let wantedFormula = formElement?.dataset.initialFormula || params.get('formule');
+
+  const showPrice = (value) => {
+    tarif.value = value || '';
+    priceLine.textContent = value
+      ? `Tarif indicatif : ${value}`
+      : 'Choisissez une prestation et une formule pour voir le tarif indicatif.';
+    priceLine.classList.toggle('is-set', Boolean(value));
   };
 
   const render = () => {
     const entry = SERVICE_PRICING[serviceName(service.value)];
+
     offerSelect.innerHTML = '';
+    formulaSelect.value = '';
+    tarif.value = '';
+
     if (!entry) {
       row.hidden = true;
-      tarif.value = '';
+      showPrice('');
       return;
     }
+
     row.hidden = false;
-    hint.textContent = `Prix en euros HT. ${entry.note ? `${entry.note} ` : ''}Un devis précis est établi selon votre projet.`;
-    if (entry.offers) {
-      pick.hidden = false;
-      offerSelect.add(new Option('— Choisir une prestation —', ''));
-      entry.offers.forEach((o) => offerSelect.add(new Option(o.label, o.label)));
-      if (wanted && entry.offers.some((o) => o.label === wanted)) offerSelect.value = wanted;
-      wanted = null; // le paramètre d'URL ne sert qu'au premier affichage
-      const chosen = entry.offers.find((o) => o.label === offerSelect.value);
-      showPrice(chosen ? chosen.price : '');
+    hint.textContent =
+      `Prix en euros HT. ${entry.note ? `${entry.note} ` : ''}` +
+      'Un devis précis est établi selon le périmètre de votre projet.';
+
+    let selectedOffer = entry;
+
+    if (entry.offers && entry.offers.length) {
+      pick.hidden = entry.offers.length === 1;
+      entry.offers.forEach((item) => {
+        offerSelect.add(new Option(item.label, item.label));
+      });
+
+      const matchingOffer = entry.offers.find(
+        (item) => item.label === wantedOffer
+      );
+
+      offerSelect.value = matchingOffer
+        ? matchingOffer.label
+        : entry.offers[0].label;
+
+      selectedOffer = entry.offers.find(
+        (item) => item.label === offerSelect.value
+      ) || entry;
     } else {
       pick.hidden = true;
-      showPrice(entry.price);
+    }
+
+    wantedOffer = null;
+
+    const availablePackages = selectedOffer.packages || entry.packages;
+
+    if (availablePackages) {
+      packagePick.hidden = false;
+
+      const availableFormulas = Object.keys(availablePackages);
+      const restoredFormula = availableFormulas.includes(wantedFormula)
+        ? wantedFormula
+        : availableFormulas.includes('Essentiel')
+          ? 'Essentiel'
+          : (availableFormulas[0] || '');
+
+      formulaSelect.value = restoredFormula;
+      wantedFormula = null;
+      showPrice(availablePackages[restoredFormula] || '');
+    } else {
+      packagePick.hidden = true;
+      wantedFormula = null;
+      showPrice(selectedOffer.price || entry.price || '');
     }
   };
 
   service.addEventListener('change', render);
+
   offerSelect.addEventListener('change', () => {
     const entry = SERVICE_PRICING[serviceName(service.value)];
-    const chosen = entry && entry.offers ? entry.offers.find((o) => o.label === offerSelect.value) : null;
-    showPrice(chosen ? chosen.price : '');
+    const selected = entry?.offers?.find(
+      (item) => item.label === offerSelect.value
+    );
+
+    const availablePackages = selected?.packages || entry?.packages;
+
+    if (availablePackages) {
+      formulaSelect.value = '';
+      showPrice('');
+    } else {
+      showPrice(selected?.price || '');
+    }
   });
+
+  formulaSelect.addEventListener('change', () => {
+    const entry = SERVICE_PRICING[serviceName(service.value)];
+    const selected = entry?.offers?.find(
+      (item) => item.label === offerSelect.value
+    );
+    const availablePackages = selected?.packages || entry?.packages;
+
+    showPrice(availablePackages?.[formulaSelect.value] || '');
+  });
+
   render();
+}
+
+function initPriceBands() {
+  document.querySelectorAll('[data-price-band]').forEach((band) => {
+    let catalog;
+
+    try {
+      catalog = JSON.parse(band.dataset.priceCatalog || '{}');
+    } catch (error) {
+      console.error('Catalogue tarifaire invalide :', error);
+      return;
+    }
+
+    const service = band.dataset.priceService || '';
+    const offerControl = band.querySelector('[data-price-offer]');
+    const formulaSelect = band.querySelector('[data-price-formula]');
+    const priceValue = band.querySelector('[data-price-value]');
+    const contactLink = band.querySelector('[data-price-link]');
+
+    if (!offerControl || !formulaSelect || !priceValue || !contactLink) return;
+
+    const getSelectedOffer = () => {
+      const label = offerControl.value;
+      return (catalog.offers || []).find((item) => item.label === label) || catalog;
+    };
+
+    const updateFormulaOptions = (preferred = '') => {
+      const selectedOffer = getSelectedOffer();
+      const packages = selectedOffer.packages || catalog.packages || {};
+      const names = Object.keys(packages);
+      const current = preferred || formulaSelect.value;
+      const next = names.includes(current)
+        ? current
+        : names.includes('Essentiel') ? 'Essentiel' : (names[0] || '');
+
+      formulaSelect.replaceChildren();
+
+      names.forEach((name) => {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        option.selected = name === next;
+        formulaSelect.appendChild(option);
+      });
+    };
+
+    const updateCard = () => {
+      const selectedOffer = getSelectedOffer();
+      const packages = selectedOffer.packages || catalog.packages || {};
+      const formula = formulaSelect.value;
+      const price = packages[formula] || 'Tarif sur devis';
+
+      priceValue.textContent = price;
+
+      const params = new URLSearchParams({ service });
+
+      if (offerControl.value) {
+        params.set('offre', offerControl.value);
+      }
+
+      if (formula) {
+        params.set('formule', formula);
+      }
+
+      contactLink.href = `/contact.html?${params.toString()}`;
+    };
+
+    offerControl.addEventListener('change', () => {
+      updateFormulaOptions('Essentiel');
+      updateCard();
+    });
+
+    formulaSelect.addEventListener('change', updateCard);
+
+    updateFormulaOptions(formulaSelect.value);
+    updateCard();
+  });
 }
 
 function mountContactForm() {
@@ -567,6 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
   mountBackToTop();
   prefillContactService();
   initServiceOffers();
+  initPriceBands();
   initGalleryVideos();
   initGalleryParallax();
   mountContactForm();

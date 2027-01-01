@@ -39,18 +39,62 @@ const priceParts = (text) => {
 
 function renderPriceBand(service) {
   const entry = SERVICE_PRICING[service];
-  const parts = entry && entry.price ? priceParts(entry.price) : null;
-  if (!parts) return '';
-  const note = `Prix en euros HT. ${entry.note ? `${entry.note} ` : ''}Un devis précis est établi selon votre projet.`;
-  return `<section class="price-band">
+  if (!entry) return '';
+
+  const offers = Array.isArray(entry.offers) ? entry.offers : [];
+  const initialOffer = offers[0] || entry;
+  const initialPackages = initialOffer.packages || entry.packages || {};
+  const formulas = Object.keys(initialPackages);
+
+  if (!formulas.length) return '';
+
+  const initialFormula = formulas.includes('Essentiel') ? 'Essentiel' : formulas[0];
+  const initialPrice = initialPackages[initialFormula] || '';
+  const initialOfferLabel = initialOffer.label || '';
+  const note = `Prix indicatifs en euros HT. ${entry.note ? `${entry.note} ` : ''}Le tarif définitif est établi selon le périmètre de votre projet.`;
+
+  const offerControl = offers.length > 1
+    ? `<label class="price-band__field">
+        <span>Prestation</span>
+        <select data-price-offer>
+          ${offers.map((item) => `<option value="${esc(item.label)}">${esc(item.label)}</option>`).join('')}
+        </select>
+      </label>`
+    : `<input type="hidden" data-price-offer value="${esc(initialOfferLabel)}">`;
+
+  const formulaControl = `<label class="price-band__field">
+    <span>Formule</span>
+    <select data-price-formula>
+      ${formulas.map((name) => `<option value="${esc(name)}"${name === initialFormula ? ' selected' : ''}>${esc(name)}</option>`).join('')}
+    </select>
+  </label>`;
+
+  const params = new URLSearchParams({
+    service,
+    ...(initialOfferLabel ? { offre: initialOfferLabel } : {}),
+    formule: initialFormula,
+  });
+
+  return `<section class="price-band" data-price-band
+    data-price-service="${esc(service)}"
+    data-price-catalog="${esc(JSON.stringify(entry))}">
   <div class="wrap">
     <div class="price-band__box">
       <div class="price-band__main">
         <span class="price-band__label">Tarif indicatif</span>
-        <div class="price-band__price"><span class="price-band__from">${esc(parts.from)}</span> <strong>${esc(parts.amount)}&nbsp;€</strong> <span class="price-band__tax">HT</span>${parts.unit ? ` <span class="price-band__unit">/ ${esc(parts.unit)}</span>` : ''}</div>
+        <div class="price-band__controls">
+          ${offerControl}
+          ${formulaControl}
+        </div>
+        <div class="price-band__price">
+          <strong data-price-value>${esc(initialPrice)}</strong>
+        </div>
         <p class="price-band__note">${esc(note)}</p>
       </div>
-      <a class="btn-primary" href="/contact.html?service=${encodeURIComponent(service)}" data-member-label="Demander un devis">Nous contacter</a>
+      <a class="btn-primary"
+         data-price-link
+         href="/contact.html?${esc(params.toString())}"
+         data-member-label="Demander un devis">Nous contacter</a>
     </div>
   </div>
 </section>

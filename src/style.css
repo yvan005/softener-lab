@@ -1150,6 +1150,45 @@ footer{padding:56px 0 40px; background:var(--ink); color:var(--text);}
   .price-band__box .btn-primary{width:100%; text-align:center;}
 }
 
+
+
+/* Sélecteurs des cartes tarifaires */
+.price-band__controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px 20px;
+  margin-top:18px;
+}
+.price-band__field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:180px;
+  color:var(--muted-on-paper);
+  font-size:.88rem;
+}
+.price-band__field span{
+  font-weight:500;
+}
+.price-band__field select{
+  width:100%;
+  min-height:44px;
+  padding:10px 12px;
+  border:1px solid var(--paper-line);
+  border-radius:4px;
+  background:#fff;
+  color:var(--ink-on-paper);
+  font:inherit;
+}
+.price-band__field select:focus-visible{
+  outline:2px solid var(--green-on-paper);
+  outline-offset:2px;
+}
+@media(max-width:640px){
+  .price-band__controls{flex-direction:column;}
+  .price-band__field{width:100%;min-width:0;}
+}
+
 /* ============================================================
    FORMATION BUREAUTIQUE — page éditoriale immersive
    ============================================================ */

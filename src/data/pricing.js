@@ -1,69 +1,87 @@
-// Tarifs indicatifs (€ HT) affichés dans les formulaires : contact.html et « Passer une commande »
-// de l'espace membre. Clé = nom du service tel qu'il apparaît dans la liste déroulante.
-//   - { price }  : un seul tarif « à partir de » pour le service
-//   - { offers } : plusieurs prestations chiffrées → le formulaire affiche aussi un choix « Prestation »
-//   - note (facultatif) : précision ajoutée sous le tarif (ex. « Impression non comprise. »)
-// Une seule source à modifier pour changer un prix côté formulaires (pensez à répercuter le même
-// montant sur la carte de design-graphique.html si vous changez une de ses prestations).
-// Prix fondés sur des fourchettes du marché (freelances francophones), côté bas — voir PRICING-NOTES.md.
-const N = '\u00A0'; // espace insécable avant « € »
-const PRINT = 'Impression non comprise.'; // précisé uniquement pour les services imprimables
-const from = (amount, unit = '') => `À partir de ${amount}${N}€ HT${unit ? ` / ${unit}` : ''}`;
+// Catalogue tarifaire Softener Lab
+// Prix indicatifs en euros HT, à partir de.
+// Les prix affichés ne constituent pas un devis définitif.
+
+const N = '\u00A0';
+const PRINT = 'Impression non comprise.';
+
+const price = (amount, unit = '') =>
+  typeof amount === 'string'
+    ? amount
+    : `À partir de ${amount}${N}€ HT${unit ? ` / ${unit}` : ''}`;
+
+const packages = (essential, business, premium, unit = '') => ({
+  packages: {
+    Essentiel: price(essential, unit),
+    Business: price(business, unit),
+    Premium: price(premium, unit),
+  },
+});
+
+const offer = (label, essential, business, premium, unit = '') => ({
+  label,
+  ...packages(essential, business, premium, unit),
+});
 
 export const SERVICE_PRICING = {
-  // ── Formations (par personne, parcours complet en ligne) ──────────────────────────────────
-  'Formation Bureautique': { price: from(150, 'personne') },
-  'Formation Cybersécurité': { price: from(150, 'personne') },
-  'Formation Graphique & Design': { price: from(200, 'personne') },
-  'Formation Programmation Python': { price: from(250, 'personne') },
-  'Formation SEO International': { price: from(450, 'personne') },
+  // FORMATIONS — prix par participant
+  'Formation Bureautique': packages(200, 350, 550, 'personne'),
+  'Formation Cybersécurité': packages(200, 400, 700, 'personne'),
+  'Formation Graphique & Design': packages(250, 450, 750, 'personne'),
+  'Formation Programmation Python': packages(350, 650, 1000, 'personne'),
+  'Formation SEO International': packages(550, 900, 1400, 'personne'),
 
-  // ── Design & infographie ──────────────────────────────────────────────────────────────────
+  // DESIGN & INFOGRAPHIE
   'Design graphique': {
     note: PRINT,
     offers: [
-      { label: 'Identité visuelle', price: from(350) },
-      { label: 'Mise en page', price: from(60, 'page') },
-      { label: 'Supports imprimés', price: from(80) },
-      { label: 'Charte graphique', price: from(600) },
+      offer('Identité visuelle', 500, 900, 1500),
+      offer('Mise en page', 90, 120, 'Sur devis', 'page'),
+      offer('Supports imprimés', 120, 250, 400),
+      offer('Charte graphique', 900, 1200, 1800),
     ],
   },
-  'Design web / UX-UI': { price: from(350) },
-  'Design réseaux sociaux': { price: from(80, 'visuel') },
-  'Motion design': { price: from(400) },
-  'Illustration': { price: from(120, 'illustration') },
-  'Design de packaging': { price: from(250), note: PRINT },
-  "Design d'espace / intérieur": { price: from(150) },
+  'Design web / UX-UI': packages(600, 1000, 1800),
+  'Design réseaux sociaux': {
+    note: 'Essentiel : 1 visuel. Business : 5 visuels. Premium : 10 visuels.',
+    offers: [
+      offer('Pack réseaux sociaux', 120, 500, 900),
+    ],
+  },
+  'Motion design': packages(600, 900, 1500),
+  'Illustration': packages(180, 300, 500),
+  'Design de packaging': { ...packages(400, 700, 1200), note: PRINT },
+  "Design d'espace / intérieur": packages(250, 500, 900),
 
-  // ── Développement d'applications ──────────────────────────────────────────────────────────
-  'Applications web': { price: from(900) },
-  'Applications mobiles': { price: from(1500) },
-  'Logiciels métier': { price: from(2000) },
+  // DÉVELOPPEMENT
+  'Applications web': packages(1500, 3500, 7000),
+  'Applications mobiles': packages(2500, 5000, 10000),
+  'Logiciels métier': packages(3500, 7000, 15000),
 
-  // ── Cybersécurité ─────────────────────────────────────────────────────────────────────────
-  'Audit de sécurité': { price: from(800) },
-  "Test d'intrusion": { price: from(1500) },
-  'Conseil et stratégie': { price: from(350, 'jour') },
-  'Formation et sensibilisation': { price: from(400, 'session') },
-  'Sécurité réseau': { price: from(700) },
-  'Réponse à incident': { price: from(450, 'jour') },
-  'Sécurité cloud': { price: from(700) },
-  'Sécurité des applications': { price: from(1000) },
+  // CYBERSÉCURITÉ
+  'Audit de sécurité': packages(1200, 2500, 4500),
+  "Test d'intrusion": packages(2000, 4000, 7500),
+  'Conseil et stratégie': packages(350, 500, 750, 'jour'),
+  'Formation et sensibilisation': packages(400, 700, 1200, 'session'),
+  'Sécurité réseau': packages(700, 1500, 3000),
+  'Réponse à incident': packages(450, 650, 900, 'jour'),
+  'Sécurité cloud': packages(700, 1500, 3000),
+  'Sécurité des applications': packages(1000, 2500, 5000),
 
-  // ── Flyers & templates (personnalisation d'un modèle, par document) ───────────────────────
-  'Modèle Événementiel': { price: from(40), note: PRINT },
-  'Modèle Promotion': { price: from(40), note: PRINT },
-  'Modèle Annonces': { price: from(40), note: PRINT },
-  'Modèle Recrutement': { price: from(40), note: PRINT },
-  'Modèle Associatif': { price: from(40), note: PRINT },
-  'Modèle Restaurant / Menu': { price: from(60), note: PRINT },
-  'Modèle Informatif / Éducatif': { price: from(40), note: PRINT },
-  'Modèle Politique': { price: from(40), note: PRINT },
-  'Modèle Invitation': { price: from(40), note: PRINT },
-  'Modèle Coupon / Réduction': { price: from(40), note: PRINT },
+  // FLYERS & TEMPLATES — personnalisation d'un modèle
+  'Modèle Événementiel': { ...packages(40, 90, 180), note: PRINT },
+  'Modèle Promotion': { ...packages(40, 90, 180), note: PRINT },
+  'Modèle Annonces': { ...packages(40, 90, 180), note: PRINT },
+  'Modèle Recrutement': { ...packages(40, 90, 180), note: PRINT },
+  'Modèle Associatif': { ...packages(40, 90, 180), note: PRINT },
+  'Modèle Restaurant / Menu': { ...packages(60, 120, 220), note: PRINT },
+  'Modèle Informatif / Éducatif': { ...packages(40, 90, 180), note: PRINT },
+  'Modèle Politique': { ...packages(40, 90, 180), note: PRINT },
+  'Modèle Invitation': { ...packages(40, 90, 180), note: PRINT },
+  'Modèle Coupon / Réduction': { ...packages(40, 90, 180), note: PRINT },
 };
 
-/** Valeur d'un <select> de service → nom du service (« design|Motion design » → « Motion design »). */
+/** Convertit une valeur de select en nom de service. */
 export const serviceName = (value) => {
   const v = String(value || '');
   return v.includes('|') ? v.slice(v.indexOf('|') + 1) : v;

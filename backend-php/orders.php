@@ -9,7 +9,15 @@ $uid  = (int) $user['id'];
 $ready = orders_ready($pdo);
 
 $errors = [];
-$form = ['service' => '', 'title' => '', 'brief' => '', 'deadline' => ''];
+$form = [
+    'service' => '',
+    'title' => '',
+    'brief' => '',
+    'deadline' => '',
+    'offre' => '',
+    'formule' => '',
+    'tarif' => '',
+];
 
 /* Pré-remplissage depuis "Recommander ce service" (order.php). */
 if ($ready && $_SERVER['REQUEST_METHOD'] !== 'POST' && !empty($_GET['reorder'])) {
@@ -33,14 +41,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $form = [
-        'service'  => (string) ($_POST['service'] ?? ''),
-        'title'    => trim((string) ($_POST['title'] ?? '')),
-        'brief'    => trim((string) ($_POST['brief'] ?? '')),
-        'deadline' => trim((string) ($_POST['deadline'] ?? '')),
+        'service' => '',
+        'title' => '',
+        'brief' => '',
+        'deadline' => '',
+        'offre' => '',
+        'formule' => '',
+        'tarif' => '',
     ];
 
+    foreach (array_keys($form) as $field) {
+        if (isset($_POST[$field]) && !is_string($_POST[$field])) {
+            $errors[] = 'Format des données invalide. Rechargez la page et réessayez.';
+            break;
+        }
+        $form[$field] = trim($_POST[$field] ?? '');
+    }
+
     $found = order_find_service($form['service']);
-    if (!$found) $errors[] = 'Choisissez un service dans la liste.';
+    if (!$found) {
+        $errors[] = 'Choisissez un service dans la liste.';
+    } else {
+        $pricingError = order_validate_pricing_selection(
+            $found[1],
+            $form['offre'],
+            $form['formule']
+        );
+        if ($pricingError !== null) $errors[] = $pricingError;
+    }
 
     $tl = mb_strlen($form['title']);
     if ($tl < 3 || $tl > 150) $errors[] = 'Le titre doit contenir entre 3 et 150 caractères.';
@@ -67,8 +95,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
         [$category, $service] = $found;
-        // Tarif indicatif affiché dans le formulaire : conservé en tête du brief (le texte saisi reste intact en cas d'erreur).
-        $briefStored = price_header((string) ($_POST['offre'] ?? ''), (string) ($_POST['tarif'] ?? '')) . $form['brief'];
+        // Seuls les choix validés sont conservés ; le tarif du navigateur est ignoré.
+        $header = price_header($form['offre'], $form['formule']);
+        $bodyLimit = max(0, 3000 - mb_strlen($header, 'UTF-8'));
+        $briefStored = $header . mb_substr($form['brief'], 0, $bodyLimit, 'UTF-8');
         $pdo->prepare(
             "INSERT INTO orders (user_id, category, service, title, brief, deadline, status)
              VALUES (?, ?, ?, ?, ?, ?, 'pending')"
@@ -134,7 +164,10 @@ if (!$ready) {
     <details class="order-new"<?= (!empty($errors) || isset($_GET['new']) || empty($allOrders)) ? ' open' : '' ?>>
       <summary class="btn-primary">+ Nouvelle commande</summary>
 
-      <form class="form-box member-box" method="post" action="/orders.php">
+      <form class="form-box member-box" method="post" action="/orders.php"
+            data-initial-offer="<?= e($form['offre']) ?>"
+            data-initial-formula="<?= e($form['formule']) ?>"
+            data-initial-tarif="<?= e($form['tarif']) ?>">
         <?php foreach ($errors as $err): ?>
           <div class="alert alert--error" role="alert"><?= e($err) ?></div>
         <?php endforeach; ?>

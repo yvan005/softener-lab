@@ -8,20 +8,108 @@ require_once __DIR__ . '/member.php';
 const OPEN_ORDER_LIMIT = 10; // commandes ouvertes (reçues + en cours) maximum par membre
 
 /**
- * Prestation + tarif indicatif choisis dans le formulaire (champs `offre` et `tarif`, remplis par le JS
- * depuis src/data/pricing.js). Retourne un bloc de texte à placer EN TÊTE du message / du brief, ou '' s'il n'y a rien.
- * Les valeurs sont nettoyées (balises, caractères de contrôle, 80 caractères max) : elles reflètent ce qui
- * était affiché au visiteur, à titre indicatif — le devis reste la référence.
+ * Ajoute les choix validés au brief. Le tarif transmis par le navigateur
+ * n'est jamais utilisé : il ne constitue pas une donnée fiable.
  */
-function price_header(string $offre, string $tarif): string {
+function price_header(string $offre, string $formule): string {
     $clean = static fn (string $v): string =>
         mb_substr(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', strip_tags($v))), 0, 80);
+
     $offre = $clean($offre);
-    $tarif = $clean($tarif);
+    $formule = $clean($formule);
     $lines = [];
+
     if ($offre !== '') { $lines[] = 'Prestation : ' . $offre; }
-    if ($tarif !== '') { $lines[] = 'Tarif indicatif affiché : ' . $tarif; }
+    if ($formule !== '') { $lines[] = 'Formule : ' . $formule; }
+
     return $lines ? implode("\n", $lines) . "\n\n" : '';
+}
+
+/**
+ * Valide les choix tarifaires selon le catalogue du site.
+ * Retourne null si les choix sont valides, sinon un message d'erreur.
+ * $allowTraining doit être vrai uniquement pour le formulaire de contact.
+ */
+function order_validate_pricing_selection(
+    string $service,
+    string $offre,
+    string $formule,
+    bool $allowTraining = false
+): ?string {
+    $training = [
+        'Formation Bureautique',
+        'Formation Cybersécurité',
+        'Formation Graphique & Design',
+        'Formation Programmation Python',
+        'Formation SEO International',
+    ];
+
+    $packages = [
+        'Design graphique' => [
+            'Identité visuelle', 'Mise en page', 'Supports imprimés', 'Charte graphique',
+        ],
+        'Design réseaux sociaux' => ['Pack réseaux sociaux'],
+        'Design web / UX-UI' => null,
+        'Motion design' => null,
+        'Illustration' => null,
+        'Design de packaging' => null,
+        "Design d'espace / intérieur" => null,
+        'Applications web' => null,
+        'Applications mobiles' => null,
+        'Logiciels métier' => null,
+        'Audit de sécurité' => null,
+        "Test d'intrusion" => null,
+        'Conseil et stratégie' => null,
+        'Formation et sensibilisation' => null,
+        'Sécurité réseau' => null,
+        'Réponse à incident' => null,
+        'Sécurité cloud' => null,
+        'Sécurité des applications' => null,
+        'Modèle Événementiel' => null,
+        'Modèle Promotion' => null,
+        'Modèle Annonces' => null,
+        'Modèle Recrutement' => null,
+        'Modèle Associatif' => null,
+        'Modèle Restaurant / Menu' => null,
+        'Modèle Informatif / Éducatif' => null,
+        'Modèle Politique' => null,
+        'Modèle Invitation' => null,
+        'Modèle Coupon / Réduction' => null,
+    ];
+
+    $isTraining = in_array($service, $training, true);
+    $isPriced = array_key_exists($service, $packages)
+        || ($allowTraining && $isTraining);
+
+    if (!$isPriced) {
+        if ($offre !== '' || $formule !== '') {
+            return 'Les choix tarifaires ne correspondent pas au service sélectionné.';
+        }
+        return null;
+    }
+
+    if (!in_array($formule, ['Essentiel', 'Business', 'Premium'], true)) {
+        return 'Veuillez choisir une formule tarifaire valide.';
+    }
+
+    if ($isTraining) {
+        if ($offre !== '') {
+            return 'Aucune prestation complémentaire ne doit être envoyée pour cette formation.';
+        }
+        return null;
+    }
+
+    $offers = $packages[$service];
+
+    if (is_array($offers)) {
+        if (!in_array($offre, $offers, true)) {
+            return 'Veuillez choisir une prestation valide pour ce service.';
+        }
+    } elseif ($offre !== '') {
+        return 'Aucune prestation complémentaire ne doit être envoyée pour ce service.';
+    }
+
+    return null;
 }
 
 /** Catalogue proposé dans le formulaire — même liste que contact.html. */

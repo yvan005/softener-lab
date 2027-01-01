@@ -74,7 +74,10 @@ if (!csrf_valid()) {
 }
 
 // Vérification des types : seuls les champs texte sont acceptés.
-$textFields = ['website', 'name', 'company', 'email', 'service', 'message'];
+$textFields = [
+    'website', 'name', 'company', 'email', 'service', 'message',
+    'offre', 'formule', 'tarif',
+];
 foreach ($textFields as $field) {
     if (isset($_POST[$field]) && !is_string($_POST[$field])) {
         http_response_code(422);
@@ -98,6 +101,9 @@ $company = trim($_POST['company'] ?? '');
 $email   = trim($_POST['email'] ?? '');
 $service = trim($_POST['service'] ?? '');
 $message = trim($_POST['message'] ?? '');
+$offre   = trim($_POST['offre'] ?? '');
+$formule = trim($_POST['formule'] ?? '');
+// Le tarif reçu du navigateur est volontairement ignoré.
 
 $errors = [];
 
@@ -124,6 +130,14 @@ if ($message === '') {
 
 if ($service !== '' && !in_array($service, $allowedServices, true)) {
     $errors[] = "Service concerné invalide.";
+} else {
+    $pricingError = order_validate_pricing_selection(
+        $service,
+        $offre,
+        $formule,
+        true
+    );
+    if ($pricingError !== null) $errors[] = $pricingError;
 }
 
 if (!empty($errors)) {
@@ -132,27 +146,36 @@ if (!empty($errors)) {
     exit;
 }
 
-// Limitation simple : une soumission toutes les 30 secondes par session.
-$lastContactSubmit = (int) ($_SESSION['contact_last_submit'] ?? 0);
-if (time() - $lastContactSubmit < 30) {
-    http_response_code(429);
-    echo json_encode([
-        'success' => false,
-        'errors' => ["Veuillez patienter quelques secondes avant d'envoyer une nouvelle demande."]
-    ]);
-    exit;
-}
-$_SESSION['contact_last_submit'] = time();
-
-// Prestation choisie + tarif indicatif affiché au visiteur (champs du formulaire, pas du message) :
-// ajoutés en tête du message → visibles dans l'email, dans /admin-contact-messages.php et dans le brief
-// de la commande, sans toucher à la base ni au texte écrit par le client.
-$message = price_header((string) ($_POST['offre'] ?? ''), (string) ($_POST['tarif'] ?? '')) . $message;
+// Les choix tarifaires validés sont ajoutés une seule fois au contenu.
+$messageWithHeader = price_header($offre, $formule) . $message;
 
 $uid = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
 
-if ($uid !== null && orders_ready($pdo)) {
-    // Membre connecté : la demande devient une commande, pas un simple email.
+/** Vérifie le délai anti-spam et ne l'enregistre qu'après les autres contrôles. */
+$checkContactRateLimit = static function (): void {
+    $last = (int) ($_SESSION['contact_last_submit'] ?? 0);
+    if (time() - $last < 30) {
+        http_response_code(429);
+        echo json_encode([
+            'success' => false,
+            'errors' => ["Veuillez patienter quelques secondes avant d'envoyer une nouvelle demande."]
+        ]);
+        exit;
+    }
+    $_SESSION['contact_last_submit'] = time();
+};
+
+$trainingServices = [
+    'Formation Bureautique',
+    'Formation Cybersécurité',
+    'Formation Graphique & Design',
+    'Formation Programmation Python',
+    'Formation SEO International',
+];
+
+if ($uid !== null && orders_ready($pdo) && !in_array($service, $trainingServices, true)) {
+    // Membre connecté : les demandes de prestations deviennent des commandes.
+// Les demandes de renseignements sur les formations restent des contacts.
     $stmt = $pdo->prepare('SELECT id, full_name, email FROM users WHERE id = ?');
     $stmt->execute([$uid]);
     $user = $stmt->fetch();
@@ -163,15 +186,31 @@ if ($uid !== null && orders_ready($pdo)) {
         exit;
     }
 
+    $countStmt = $pdo->prepare(
+        "SELECT COUNT(*) FROM orders WHERE user_id = ? AND status IN ('pending','in_progress')"
+    );
+    $countStmt->execute([$uid]);
+    if ((int) $countStmt->fetchColumn() >= OPEN_ORDER_LIMIT) {
+        http_response_code(422);
+        echo json_encode([
+            'success' => false,
+            'errors' => ['Vous avez déjà ' . OPEN_ORDER_LIMIT . ' commandes ouvertes. Attendez leur avancement avant d’en créer une nouvelle, ou contactez-nous.']
+        ]);
+        exit;
+    }
+
+    $checkContactRateLimit();
+
     $match = order_match_label($service);
     [$category, $orderService] = $match ?? ['autre', $service !== '' ? $service : 'Autre / plusieurs services'];
 
     $title = $service !== '' ? mb_substr($service, 0, 150) : 'Nouvelle demande de contact';
 
-    $brief = "Demande envoyée depuis le formulaire de contact du site.\n\n"
-           . ($company !== '' ? "Entreprise : {$company}\n\n" : '')
-           . $message;
-    $brief = mb_substr($brief, 0, 3000);
+    $briefPrefix = "Demande envoyée depuis le formulaire de contact du site.\n\n"
+                 . ($company !== '' ? "Entreprise : {$company}\n\n" : '');
+    $briefHeader = $messageWithHeader;
+    $briefLimit = max(0, 3000 - mb_strlen($briefPrefix, 'UTF-8'));
+    $brief = $briefPrefix . mb_substr($briefHeader, 0, $briefLimit, 'UTF-8');
 
     $pdo->prepare(
         "INSERT INTO orders (user_id, category, service, title, brief, status)
@@ -202,9 +241,13 @@ if ($uid !== null && orders_ready($pdo)) {
     exit;
 }
 
-// Visiteur non connecté : email à l'équipe (comme avant) + archivage du message
-// (page /admin-contact-messages.php) + notification interne (cloche) aux comptes
-// admin. L'archivage et la notification sont indépendants du succès de l'email.
+// Visiteur non connecté : le délai anti-spam est vérifié avant l'archivage.
+$checkContactRateLimit();
+
+// Le message est préfixé une seule fois, avec les choix validés uniquement.
+$message = $messageWithHeader;
+
+// Visiteur non connecté : email à l'équipe + archivage + notification admin.
 $msgId = save_contact_message($pdo, $name, $email, $company, $service, $message);
 
 notify_admins(
