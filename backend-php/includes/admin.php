@@ -15,7 +15,7 @@ function require_admin(PDO $pdo): array {
 
 function admin_page_start(string $title, string $h1, string $lead, string $active): void {
     $tabs = [
-        'orders'        => ['/admin.php',              'Commandes'],
+        'orders'        => ['/admin.php',              'Commandes & devis'],
         'trainings'     => ['/admin-trainings.php',    'Demandes de formation'],
         'contact'       => ['/admin-contact-messages.php', 'Messages de contact'],
         'announcements' => ['/admin-announcements.php', 'Annonces'],

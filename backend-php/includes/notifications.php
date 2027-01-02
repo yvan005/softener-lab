@@ -161,6 +161,7 @@ function notification_type_label(string $type): string {
         'announcement'    => 'Annonce',
         'contact_visitor' => 'Contact',
         'admin_order'     => 'Commande',
+        'order_quote'     => 'Devis & paiements',
         default           => 'Notification',
     };
 }

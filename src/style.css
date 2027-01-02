@@ -1259,3 +1259,43 @@ footer{padding:56px 0 40px; background:var(--ink); color:var(--text);}
   height: 1px !important;
   overflow: hidden !important;
 }
+
+
+/* --- Module commercial : devis et paiements EUR --- */
+.commercial-panel{
+  margin-top:28px; padding:24px; background:var(--paper-2);
+  border:1px solid var(--paper-line); border-radius:8px;
+}
+.commercial-panel__head{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:18px; flex-wrap:wrap;}
+.commercial-panel__head .member-h2{margin:6px 0 0;}
+.commercial-summary{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin:18px 0;}
+.commercial-summary > div{padding:14px 16px; border:1px solid var(--paper-line); border-radius:6px; background:#fff; display:flex; flex-direction:column; gap:5px;}
+.commercial-summary span{font-size:.82rem; color:var(--muted-on-paper);}
+.commercial-summary strong{font-size:1.15rem; overflow-wrap:anywhere;}
+.commercial-validity,.commercial-conditions p{color:var(--muted-on-paper); font-size:.92rem; line-height:1.6;}
+.commercial-conditions{padding:16px 0; border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line); margin:16px 0;}
+.commercial-conditions h3,.commercial-payments h3{font-family:var(--display); font-size:1.05rem; margin-bottom:8px;}
+.commercial-form{max-width:none; margin-top:18px; padding:22px;}
+.commercial-form h3{font-family:var(--display); font-size:1.15rem; margin-bottom:18px;}
+.commercial-inline-form{margin-top:14px;}
+.commercial-response{margin-top:14px;}
+.commercial-response--refuse{padding-top:16px; border-top:1px solid var(--paper-line);}
+.commercial-response label{display:block; margin-bottom:8px; font-size:.9rem;}
+.commercial-response textarea{width:100%; min-height:70px; margin-bottom:10px; padding:10px; border:1px solid var(--paper-line); border-radius:4px; font:inherit;}
+.commercial-payments{margin-top:24px;}
+.commercial-payment{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 0; border-top:1px solid var(--paper-line);}
+.commercial-payment > div:first-child{display:flex; flex-direction:column; gap:3px; min-width:0;}
+.commercial-payment span,.commercial-payment small{font-size:.86rem; color:var(--muted-on-paper); overflow-wrap:anywhere;}
+.commercial-payment__actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end;}
+.commercial-payment__actions form{margin:0;}
+.commercial-payment .btn-primary,.commercial-payment .btn-outline{white-space:nowrap;}
+@media(max-width:700px){
+  .commercial-panel{padding:18px;}
+  .commercial-payment{align-items:flex-start; flex-direction:column;}
+  .commercial-payment__actions{justify-content:flex-start;}
+}
+
+.commercial-version-history{margin-top:20px; padding-top:14px; border-top:1px solid var(--paper-line);}
+.commercial-version-history summary{cursor:pointer; font-weight:600; font-size:.9rem; margin-bottom:10px;}
+.commercial-version-history > div{display:flex; justify-content:space-between; gap:12px; padding:8px 0; font-size:.85rem;}
+.commercial-version-history span{color:var(--muted-on-paper); text-align:right;}
